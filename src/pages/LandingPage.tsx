@@ -1,611 +1,645 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Modal } from '@/components/ui/modal';
-import { PratibhaScanIcon } from '@/components/brand/Wordmark';
-import { BRAND, STANDARD_PROTOCOLS, ROLES_CONFIG } from '@/lib/constants';
+import { BrandMark } from '@/components/brand/BrandMark';
+import { STANDARD_PROTOCOLS } from '@/lib/constants';
+import { HeroPoseVisual } from './landing/HeroPoseVisual';
+import { ProductShowcase } from './landing/ProductShowcase';
 import {
   Activity,
   ArrowRight,
-  ShieldCheck,
-  Users,
-  GraduationCap,
-  Sparkles,
-  ClipboardCheck,
-  CheckCircle2,
-  Cpu,
-  ChevronRight,
   Camera,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardCheck,
+  Cpu,
+  FileText,
+  FolderLock,
+  LayoutDashboard,
   Lock,
-  BarChart3,
-  Award,
-  Eye,
+  ShieldCheck,
+  TrendingUp,
+  Trophy,
+  Users,
 } from 'lucide-react';
 
-export function LandingPage() {
-  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
-  const [selectedProtocolCode, setSelectedProtocolCode] = useState<string | null>(null);
+const PROFILE_SPORTS = [
+  { name: 'Badminton', note: 'Featured in Android Sports Arena & Web Profiles' },
+  { name: 'Athletics', note: 'Sprint, Jump & Endurance Protocols' },
+  { name: 'Football', note: 'Profile & Academy Roster Support' },
+  { name: 'Basketball', note: 'Profile & Academy Roster Support' },
+  { name: 'Swimming', note: 'Profile & Academy Roster Support' },
+  { name: 'Boxing', note: 'Profile & Academy Roster Support' },
+  { name: 'Wrestling', note: 'Profile & Academy Roster Support' },
+  { name: 'Table Tennis', note: 'Profile & Academy Roster Support' },
+  { name: 'Hockey', note: 'Profile & Academy Roster Support' },
+  { name: 'Volleyball', note: 'Profile & Academy Roster Support' },
+  { name: 'Shooting', note: 'Profile & Academy Roster Support' },
+  { name: 'Archery', note: 'Profile & Academy Roster Support' },
+  { name: 'Weightlifting', note: 'Profile & Academy Roster Support' },
+  { name: 'Gymnastics', note: 'Profile & Academy Roster Support' },
+] as const;
 
+export function LandingPage() {
+  const [selectedProtocolCode, setSelectedProtocolCode] = useState<string | null>(null);
   const selectedProtocol = STANDARD_PROTOCOLS.find((p) => p.code === selectedProtocolCode);
 
   return (
-    <div className="space-y-24 py-8 sm:py-12">
-      {/* 1. HERO SECTION */}
-      <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center space-y-8 pt-4 sm:pt-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-4 py-1.5 text-xs font-bold text-blue-900 shadow-xs">
-          <Sparkles className="h-3.5 w-3.5 text-blue-600 animate-pulse" />
-          <span>{BRAND.name} • {BRAND.tagline}</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-navy-950 max-w-5xl mx-auto leading-[1.12]">
-          Standardized Sports Talent Assessment &amp;{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-teal-500 to-emerald-500">
-            Athlete Performance Platform
-          </span>
-        </h1>
-
-        <p className="text-base sm:text-xl text-navy-600 max-w-3xl mx-auto leading-relaxed font-normal">
-          PratibhaScan unifies physical biometric testing, on-device AI pose tracking, and authenticated digital athletic passports to discover, evaluate, and elevate athletic potential across India.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-          <Link to="/register">
-            <Button size="lg" variant="primary" className="w-full sm:w-auto shadow-sm">
-              Get Started with PratibhaScan
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Button>
-          </Link>
-          <Link to="/dashboard/pose-detection">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto border-navy-300 hover:bg-navy-50 text-navy-800">
-              <Camera className="h-4 w-4 mr-2 text-teal-600" />
-              Try AI Pose Studio
-            </Button>
-          </Link>
-          <Link to="/preview">
-            <Button size="lg" variant="ghost" className="w-full sm:w-auto text-navy-600">
-              Explore Demo Preview
-            </Button>
-          </Link>
-        </div>
-
-        {/* Core Architecture Trust Badges */}
-        <div className="pt-8 border-t border-navy-200/60 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-          <div className="p-4 rounded-xl bg-white border border-navy-200/80 shadow-subtle flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-blue-50 text-blue-600 shrink-0">
-              <Camera className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold text-navy-400 uppercase tracking-wider">AI Pose Engine</p>
-              <p className="text-sm font-bold text-navy-900 mt-0.5">33-Point Live Tracking</p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white border border-navy-200/80 shadow-subtle flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-teal-50 text-teal-600 shrink-0">
-              <ClipboardCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold text-navy-400 uppercase tracking-wider">Test Standards</p>
-              <p className="text-sm font-bold text-navy-900 mt-0.5">SAI Benchmark Batteries</p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white border border-navy-200/80 shadow-subtle flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold text-navy-400 uppercase tracking-wider">Verification</p>
-              <p className="text-sm font-bold text-navy-900 mt-0.5">Two-Person Integrity</p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-white border border-navy-200/80 shadow-subtle flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-navy-100 text-navy-700 shrink-0">
-              <Lock className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold text-navy-400 uppercase tracking-wider">Privacy Model</p>
-              <p className="text-sm font-bold text-navy-900 mt-0.5">100% On-Device Edge</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. WHAT IS PRATIBHASCAN */}
-      <section id="platform" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl border border-navy-200 bg-white p-8 sm:p-12 lg:p-16 shadow-card space-y-8">
-          <div className="max-w-3xl space-y-4">
-            <Badge variant="teal">What Is PratibhaScan</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-              Bridging Grassroots Talent with Objective, Empirical Sports Science
-            </h2>
-            <p className="text-base text-navy-600 leading-relaxed">
-              Traditional athletic scouting often depends on paper trial forms, localized discretion, and subjective visual judgment. Promising young athletes in rural and semi-urban districts are frequently overlooked simply because they lack immediate access to metropolitan academies or costly sports laboratory equipment.
-            </p>
-            <p className="text-base text-navy-600 leading-relaxed">
-              <strong>PratibhaScan</strong> replaces subjective assumptions with scientifically standardized athletic testing. By combining standard field tests—sprint velocity, explosive jump displacement, endurance capacity, and agility—with computer-vision movement validation, PratibhaScan creates an authentic, tamper-evident Athletic Passport for every aspiring competitor.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-navy-100">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-blue-600 font-bold text-base">
-                <CheckCircle2 className="h-5 w-5" />
-                <span>Empirical Objectivity</span>
+    <div className="bg-[#020617] text-white">
+      {/* SECTION 2 — HERO */}
+      <section id="home" className="relative overflow-hidden border-b border-[#334155]/60">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/40 bg-[#1E293B] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#FBBF24]">
+                <BrandMark size="sm" className="h-4 w-4" />
+                <span>AI-POWERED TALENT ASSESSMENT</span>
               </div>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Consistent protocols ensure every candidate is measured by verifiable physical performance rather than subjective impression.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-teal-600 font-bold text-base">
-                <CheckCircle2 className="h-5 w-5" />
-                <span>Grassroots Accessibility</span>
-              </div>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Runs entirely in modern web browsers on laptops, tablets, and phones without requiring proprietary hardware or expensive sensor rigs.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-emerald-600 font-bold text-base">
-                <CheckCircle2 className="h-5 w-5" />
-                <span>Tamper-Resistant Records</span>
-              </div>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Multi-trial entry with independent two-person reviewer verification prevents self-certification and protects record authenticity.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* 3. THREE PLATFORM ROLES */}
-      <section id="roles" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <Badge variant="blue">Ecosystem Architecture</Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-            Designed for Exactly Three Dedicated Roles
-          </h2>
-          <p className="text-sm sm:text-base text-navy-600">
-            Tailored interfaces engineered to support the complete athletic lifecycle—from individual athlete self-tracking to state sports board talent funnels.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Role 1: Athlete */}
-          <Card className="flex flex-col justify-between hover:border-blue-400 transition-all hover:shadow-elevated">
-            <CardHeader className="space-y-3">
-              <div className="h-12 w-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
-                <Activity className="h-6 w-6" />
-              </div>
-              <div>
-                <Badge variant="teal" className="mb-2">For Athletes</Badge>
-                <CardTitle className="text-xl text-navy-950">Athletic Passport &amp; Progress</CardTitle>
-                <CardDescription className="mt-2 text-navy-600">
-                  {ROLES_CONFIG.athlete.description}
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ul className="space-y-2 text-xs text-navy-700">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
-                  <span>Standardized biometric fitness testing</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
-                  <span>Percentile benchmarks against age &amp; sport norms</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
-                  <span>Shareable digital talent passport with PDF export</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
-                  <span>AI movement analysis and repetition tracking</span>
-                </li>
-              </ul>
-              <Link to="/dashboard/athlete" className="block pt-2">
-                <Button variant="outline" size="sm" className="w-full justify-between border-navy-200 hover:bg-navy-50">
-                  <span>Enter Athlete Portal</span>
-                  <ChevronRight className="h-4 w-4 text-blue-600" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-
-          {/* Role 2: Academy */}
-          <Card className="flex flex-col justify-between hover:border-teal-400 transition-all hover:shadow-elevated">
-            <CardHeader className="space-y-3">
-              <div className="h-12 w-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-200">
-                <Users className="h-6 w-6" />
-              </div>
-              <div>
-                <Badge variant="blue" className="mb-2">For Academies</Badge>
-                <CardTitle className="text-xl text-navy-950">Cohort Rosters &amp; Batch Assessments</CardTitle>
-                <CardDescription className="mt-2 text-navy-600">
-                  {ROLES_CONFIG.academy.description}
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ul className="space-y-2 text-xs text-navy-700">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
-                  <span>Cohort roster &amp; attendance management</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
-                  <span>Multi-trial batch physical assessments</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
-                  <span>Talent index rankings across training squads</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
-                  <span>Evaluator authorization and session auditing</span>
-                </li>
-              </ul>
-              <Link to="/dashboard/academy" className="block pt-2">
-                <Button variant="outline" size="sm" className="w-full justify-between border-navy-200 hover:bg-navy-50">
-                  <span>Enter Academy Portal</span>
-                  <ChevronRight className="h-4 w-4 text-teal-600" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-
-          {/* Role 3: Institution */}
-          <Card className="flex flex-col justify-between hover:border-navy-400 transition-all hover:shadow-elevated">
-            <CardHeader className="space-y-3">
-              <div className="h-12 w-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center border border-navy-200">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <div>
-                <Badge variant="default" className="mb-2">For Institutions</Badge>
-                <CardTitle className="text-xl text-navy-950">Regional Scouting &amp; Analytics</CardTitle>
-                <CardDescription className="mt-2 text-navy-600">
-                  {ROLES_CONFIG.institution.description}
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <ul className="space-y-2 text-xs text-navy-700">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-navy-700 shrink-0" />
-                  <span>District and school talent density metrics</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-navy-700 shrink-0" />
-                  <span>State sports board tournament talent funnel</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-navy-700 shrink-0" />
-                  <span>Verified credentials preventing age misrepresentation</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-navy-700 shrink-0" />
-                  <span>Statewide athletic benchmark distributions</span>
-                </li>
-              </ul>
-              <Link to="/dashboard/institution" className="block pt-2">
-                <Button variant="outline" size="sm" className="w-full justify-between border-navy-200 hover:bg-navy-50">
-                  <span>Enter Institution Portal</span>
-                  <ChevronRight className="h-4 w-4 text-navy-700" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* 4. AI POSE DETECTION & BIOMECHANICS STUDIO */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl border border-teal-200 bg-gradient-to-br from-navy-950 via-navy-900 to-teal-950 p-8 sm:p-12 lg:p-16 text-white space-y-8 shadow-elevated">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/20 px-3.5 py-1 text-xs font-bold text-teal-300 border border-teal-500/30">
-                <Cpu className="h-4 w-4 text-teal-400" />
-                <span>On-Device Computer Vision Studio</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                Live AI Pose Tracking &amp; Biomechanical Kinematics
-              </h2>
-              <p className="text-sm sm:text-base text-navy-200 leading-relaxed">
-                PratibhaScan runs the MediaPipe Tasks Vision Pose Landmarker in real-time on your device's web browser. It extracts 33 landmark anatomical keypoints with sub-millisecond precision, providing automated squat repetition counting and multi-joint kinematics analysis without sending video frames over the internet.
-              </p>
-            </div>
-            <Link to="/dashboard/pose-detection">
-              <Button size="lg" variant="primary" className="bg-teal-500 hover:bg-teal-400 text-navy-950 font-bold shadow-md">
-                <Camera className="h-5 w-5 mr-2" />
-                Open AI Camera Studio
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="h-8 w-8 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold text-xs">
-                33
-              </div>
-              <p className="text-sm font-bold text-white">Landmark Keypoints</p>
-              <p className="text-xs text-navy-300">
-                Real-time tracking of hips, knees, ankles, shoulders, and spine with GPU/CPU fallback.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="h-8 w-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-xs">
-                16
-              </div>
-              <p className="text-sm font-bold text-white">Validated Kinematic Scenarios</p>
-              <p className="text-xs text-navy-300">
-                Extensively verified against deep squats, partial reps, trunk leans, knee caving, and occlusions.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="h-8 w-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-xs">
-                100%
-              </div>
-              <p className="text-sm font-bold text-white">Edge Privacy Guarantee</p>
-              <p className="text-xs text-navy-300">
-                All camera frames remain strictly on your device. Zero biometric video is uploaded or recorded.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="h-8 w-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-xs">
-                CAL
-              </div>
-              <p className="text-sm font-bold text-white">Dynamic Calibration</p>
-              <p className="text-xs text-navy-300">
-                Calibrates athlete height, stance width, and camera tilt for accurate joint angle computation.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. SPORTS ASSESSMENT SUITE */}
-      <section id="assessments" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-3 max-w-2xl">
-            <Badge variant="teal">Standardized Protocol Suite</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-              Six Core Physical Assessment Batteries
-            </h2>
-            <p className="text-sm text-navy-600">
-              Benchmarked against Sports Authority of India (SAI) norms and internationally recognized athletic testing procedures.
-            </p>
-          </div>
-          <Link to="/dashboard/assessments">
-            <Button variant="outline" size="sm" className="border-navy-300">
-              <ClipboardCheck className="h-4 w-4 mr-1.5 text-blue-600" />
-              View Protocol Library
-            </Button>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {STANDARD_PROTOCOLS.map((protocol) => (
-            <Card
-              key={protocol.code}
-              className="p-5 flex flex-col justify-between hover:border-blue-400 transition-all shadow-subtle cursor-pointer hover:shadow-card"
-              onClick={() => setSelectedProtocolCode(protocol.code)}
-            >
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-                    {protocol.categoryLabel}
-                  </span>
-                  <span className="text-xs font-mono text-navy-500 font-bold">{protocol.unit}</span>
-                </div>
-                <h4 className="text-base font-bold text-navy-950">{protocol.name}</h4>
-                <p className="text-xs text-navy-600 line-clamp-2 leading-relaxed">
-                  {protocol.description}
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                  Discover Your Sporting Potential.
+                </h1>
+                <p className="text-lg sm:text-2xl font-bold text-[#10B981]">
+                  AI-Powered Talent Assessment
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-navy-100 flex items-center justify-between text-xs font-semibold text-blue-600">
-                <span>View Protocol Details</span>
-                <ChevronRight className="h-3.5 w-3.5" />
+              <p className="text-base sm:text-lg text-[#94A3B8] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Understand your movement. Assess your performance. Track your progress. PratibhaScan brings AI-powered sports assessment and athlete development tools together in one platform.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                <Link to="/register" className="w-full sm:w-auto">
+                  <Button
+                    size="lg"
+                    variant="primary"
+                    className="w-full sm:w-auto bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-sm"
+                  >
+                    Get Started Free
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </Link>
+                <a href="#platform" className="w-full sm:w-auto">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="w-full sm:w-auto border-[#334155] bg-[#1E293B] text-white hover:bg-[#334155]/80"
+                  >
+                    Explore the Platform
+                  </Button>
+                </a>
               </div>
-            </Card>
+
+              {/* Grounded Capability Summary */}
+              <div className="pt-4 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 text-left">
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-3">
+                  <p className="text-[11px] font-semibold text-[#94A3B8]">Pose Tracking</p>
+                  <p className="text-sm font-bold text-white mt-0.5">33 Landmarks</p>
+                </div>
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-3">
+                  <p className="text-[11px] font-semibold text-[#94A3B8]">Platform Roles</p>
+                  <p className="text-sm font-bold text-white mt-0.5">3 Role Portals</p>
+                </div>
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-3">
+                  <p className="text-[11px] font-semibold text-[#94A3B8]">Camera Mode</p>
+                  <p className="text-sm font-bold text-[#10B981] mt-0.5">100% On-Device</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Product Visual */}
+            <div className="lg:col-span-6">
+              <HeroPoseVisual />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3 — PLATFORM INTRODUCTION */}
+      <section id="platform" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="inline-block rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#3B82F6]">
+            Platform Overview
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Everything You Need for Your Sporting Journey.
+          </h2>
+          <p className="text-sm sm:text-base text-[#94A3B8]">
+            Four integrated spaces connecting athletes, coaches, academies, and sports institutions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B]/60 p-6 space-y-3 hover:border-[#3B82F6]/70 transition-colors">
+            <div className="h-11 w-11 rounded-xl bg-[#3B82F6]/15 text-[#3B82F6] flex items-center justify-center border border-[#3B82F6]/30">
+              <LayoutDashboard className="h-5 w-5" />
+            </div>
+            <h3 className="text-lg font-bold text-white">Athlete Dashboard</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              A central place for athletes to access physical assessments, biometric profiles, and training records.
+            </p>
+            <Link to="/dashboard/athlete" className="inline-flex items-center text-xs font-semibold text-[#3B82F6] hover:underline pt-1">
+              Open Athlete Hub <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B]/60 p-6 space-y-3 hover:border-[#FBBF24]/70 transition-colors">
+            <div className="h-11 w-11 rounded-xl bg-[#FBBF24]/15 text-[#FBBF24] flex items-center justify-center border border-[#FBBF24]/30">
+              <Trophy className="h-5 w-5" />
+            </div>
+            <h3 className="text-lg font-bold text-white">Sports Arena</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Sport-specific training environments and skill modules, anchored by Badminton in the mobile ecosystem.
+            </p>
+            <a href="#showcase" className="inline-flex items-center text-xs font-semibold text-[#FBBF24] hover:underline pt-1">
+              Preview Sports Arena <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B]/60 p-6 space-y-3 hover:border-[#10B981]/70 transition-colors">
+            <div className="h-11 w-11 rounded-xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center border border-[#10B981]/30">
+              <Camera className="h-5 w-5" />
+            </div>
+            <h3 className="text-lg font-bold text-white">AI Pose Analysis</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Camera-based movement analysis with 33 body landmarks, calibration, and live alignment feedback.
+            </p>
+            <Link to="/dashboard/pose-detection" className="inline-flex items-center text-xs font-semibold text-[#10B981] hover:underline pt-1">
+              Launch Pose Studio <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B]/60 p-6 space-y-3 hover:border-[#06B6D4]/70 transition-colors">
+            <div className="h-11 w-11 rounded-xl bg-[#06B6D4]/15 text-[#06B6D4] flex items-center justify-center border border-[#06B6D4]/30">
+              <TrendingUp className="h-5 w-5" />
+            </div>
+            <h3 className="text-lg font-bold text-white">Performance Progress</h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Exercise-wise progress, multi-trial assessment history, and coach-verified performance trends.
+            </p>
+            <Link to="/dashboard/assessments" className="inline-flex items-center text-xs font-semibold text-[#06B6D4] hover:underline pt-1">
+              View Assessment Suite <ChevronRight className="h-3.5 w-3.5 ml-0.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — AI TECHNOLOGY */}
+      <section id="ai-technology" className="border-y border-[#334155]/60 bg-[#0F172A]/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left AI Explanation */}
+            <div className="lg:col-span-6 space-y-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+                <Cpu className="h-3.5 w-3.5" />
+                Implemented AI Engine
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                See Beyond Movement. Understand Performance.
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                PratibhaScan uses Google MediaPipe Pose Landmarker directly inside your browser to track 33 anatomical keypoints in real time—without sending camera video to external servers.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-4 space-y-1.5">
+                  <p className="text-sm font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#3B82F6] shrink-0" />
+                    MediaPipe Pose Detection
+                  </p>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    Detects 33 full-body landmarks with automatic GPU acceleration and CPU fallback.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-4 space-y-1.5">
+                  <p className="text-sm font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#10B981] shrink-0" />
+                    Squat State Machine
+                  </p>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    Tracks standing, descending, inflection, ascending, and completed bodyweight squat reps.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-4 space-y-1.5">
+                  <p className="text-sm font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#FBBF24] shrink-0" />
+                    Form &amp; Joint Angles
+                  </p>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    Computes knee angle, hip angle, and trunk inclination to highlight depth and posture.
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#334155] bg-[#111827] p-4 space-y-1.5">
+                  <p className="text-sm font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#06B6D4] shrink-0" />
+                    Stance Calibration
+                  </p>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    Baseline calibration checks athlete framing, posture readiness, and tracking coverage.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[#F97316]/40 bg-[#F97316]/10 p-3.5 text-xs text-[#94A3B8] leading-relaxed">
+                <strong className="text-[#F97316]">Experimental AI Notice:</strong> Pose detection is an assistive computer-vision indicator and is not a medical-grade or certified sports measurement. Official records use multi-trial coach verification.
+              </div>
+            </div>
+
+            {/* Right Skeleton & State Machine Diagram */}
+            <div className="lg:col-span-6 space-y-4">
+              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-5 sm:p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-white">Biomechanical Landmark Pipeline</p>
+                    <p className="text-xs text-[#94A3B8]">Illustrative representation of verified Web Pose Studio logic</p>
+                  </div>
+                  <Link to="/dashboard/pose-detection">
+                    <Button size="sm" variant="primary" className="bg-[#3B82F6] hover:bg-[#2563EB] text-white">
+                      Try Studio
+                    </Button>
+                  </Link>
+                </div>
+
+                {/* State Machine Flow */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                  <div className="rounded-lg border border-[#334155] bg-[#1E293B] p-2.5">
+                    <span className="text-[10px] font-mono text-[#94A3B8]">PHASE 1</span>
+                    <p className="text-xs font-bold text-white mt-0.5">Standing</p>
+                  </div>
+                  <div className="rounded-lg border border-[#3B82F6]/50 bg-[#3B82F6]/10 p-2.5">
+                    <span className="text-[10px] font-mono text-[#3B82F6]">PHASE 2</span>
+                    <p className="text-xs font-bold text-white mt-0.5">Descending</p>
+                  </div>
+                  <div className="rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/10 p-2.5">
+                    <span className="text-[10px] font-mono text-[#FBBF24]">PHASE 3</span>
+                    <p className="text-xs font-bold text-white mt-0.5">Inflection</p>
+                  </div>
+                  <div className="rounded-lg border border-[#10B981]/50 bg-[#10B981]/10 p-2.5">
+                    <span className="text-[10px] font-mono text-[#10B981]">PHASE 4</span>
+                    <p className="text-xs font-bold text-white mt-0.5">Rep Counted</p>
+                  </div>
+                </div>
+
+                {/* Joint Landmarks List */}
+                <div className="rounded-xl border border-[#334155] bg-[#020617] p-4 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between text-[#94A3B8]">
+                    <span>Tracked Angles (squatStateMachine.ts)</span>
+                    <span className="text-[#10B981] font-mono">On-Device</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
+                      <p className="font-semibold text-white">Knee Angle</p>
+                      <p className="text-[11px] text-[#94A3B8]">Hip–Knee–Ankle vector</p>
+                    </div>
+                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
+                      <p className="font-semibold text-white">Hip Angle</p>
+                      <p className="text-[11px] text-[#94A3B8]">Shoulder–Hip–Knee vector</p>
+                    </div>
+                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
+                      <p className="font-semibold text-white">Trunk Lean</p>
+                      <p className="text-[11px] text-[#94A3B8]">Vertical torso alignment</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — HOW IT WORKS */}
+      <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <span className="inline-block rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#FBBF24]">
+            Workflow
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Your Journey to Better Performance.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              step: '01',
+              title: 'Create Your Profile',
+              desc: 'Register as an Athlete, Academy, or Institution and complete your sports onboarding profile.',
+              color: 'text-[#3B82F6] border-[#3B82F6]/30 bg-[#3B82F6]/10',
+            },
+            {
+              step: '02',
+              title: 'Choose Your Sport',
+              desc: 'Select your primary sport and explore available assessment batteries and training modules.',
+              color: 'text-[#FBBF24] border-[#FBBF24]/30 bg-[#FBBF24]/10',
+            },
+            {
+              step: '03',
+              title: 'Start Your Assessment',
+              desc: 'Use standardized physical field protocols or launch the AI Pose Studio for squat movement analysis.',
+              color: 'text-[#10B981] border-[#10B981]/30 bg-[#10B981]/10',
+            },
+            {
+              step: '04',
+              title: 'Track Your Progress',
+              desc: 'Review verified assessment history, multi-trial trends, and export your Athletic Passport.',
+              color: 'text-[#06B6D4] border-[#06B6D4]/30 bg-[#06B6D4]/10',
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-2xl border border-[#334155] bg-[#1E293B]/50 p-6 flex flex-col justify-between space-y-4"
+            >
+              <div className="space-y-3">
+                <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border font-mono text-sm font-bold ${item.color}`}>
+                  {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-sm text-[#94A3B8] leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* 6. ATHLETE PERFORMANCE TRACKING */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-        <div className="rounded-3xl border border-navy-200 bg-navy-50/70 p-8 sm:p-12 space-y-8">
-          <div className="max-w-2xl space-y-3">
-            <Badge variant="blue">Performance Intelligence</Badge>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-              Comprehensive Athletic Performance Tracking
+      {/* SECTION 6 — SPORTS */}
+      <section id="sports" className="border-y border-[#334155]/60 bg-[#0F172A]/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-block rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+              Sports &amp; Protocols
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Explore Your Sporting Potential.
             </h2>
-            <p className="text-sm text-navy-600 leading-relaxed">
-              Every assessment recorded on PratibhaScan feeds into an athletic talent trajectory. Results are normalized by gender, age bracket, and sport discipline to provide meaningful national percentiles.
+            <p className="text-sm sm:text-base text-[#94A3B8]">
+              We clearly distinguish between AI pose-assessed movements, standardized physical protocols, and sports supported in athlete profiles.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="p-6 space-y-3 bg-white">
-              <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                <BarChart3 className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold text-navy-900">Multi-Trial Progressions</h3>
-              <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-                Track personal bests, trial-by-trial variance, and training adaptation curves over 3-month, 6-month, and annual evaluation windows.
-              </p>
-            </Card>
+          {/* 1. Implemented AI Assessment & 6 Standardized Protocols */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <ClipboardCheck className="h-5 w-5 text-[#10B981]" />
+                Standardized Assessment Batteries &amp; AI Squat Analysis
+              </h3>
+              <Link to="/dashboard/assessments" className="text-xs font-semibold text-[#3B82F6] hover:underline">
+                Open Full Protocol Library →
+              </Link>
+            </div>
 
-            <Card className="p-6 space-y-3 bg-white">
-              <div className="h-10 w-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-                <Award className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold text-navy-900">Composite Talent Index</h3>
-              <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-                Synthesizes speed, explosive strength, aerobic base, and flexibility into an overall athletic readiness score for scouting comparisons.
-              </p>
-            </Card>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {STANDARD_PROTOCOLS.map((protocol) => {
+                const isAiSupported = protocol.code.includes('SQUAT') || protocol.name.toLowerCase().includes('squat');
+                return (
+                  <button
+                    key={protocol.code}
+                    type="button"
+                    onClick={() => setSelectedProtocolCode(protocol.code)}
+                    className="text-left rounded-xl border border-[#334155] bg-[#111827] p-5 hover:border-[#3B82F6] transition-colors cursor-pointer space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#1E293B] border border-[#334155] px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#3B82F6]">
+                        {protocol.categoryLabel}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          isAiSupported
+                            ? 'bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30'
+                            : 'bg-[#1E293B] text-[#94A3B8] border border-[#334155]'
+                        }`}
+                      >
+                        {isAiSupported ? 'AI Pose Supported' : 'Standard Protocol'}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-bold text-white">{protocol.name}</h4>
+                    <p className="text-xs text-[#94A3B8] line-clamp-2 leading-relaxed">
+                      {protocol.description}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-            <Card className="p-6 space-y-3 bg-white">
-              <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold text-navy-900">Official Athletic Passport</h3>
-              <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-                Generate clean, printable PDF talent passports containing verified trial metrics, biometric measurements, and affiliation credentials.
-              </p>
-            </Card>
+          {/* 2. 14 Profile & Roster Sports */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <Trophy className="h-5 w-5 text-[#FBBF24]" />
+                Sports Available in Athlete &amp; Academy Profiles
+              </h3>
+              <span className="text-xs text-[#94A3B8]">
+                Profile &amp; Roster Selection (14 Sports)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+              {PROFILE_SPORTS.map((sport) => (
+                <div
+                  key={sport.name}
+                  className={`rounded-xl border p-3 text-center transition-colors ${
+                    sport.name === 'Badminton'
+                      ? 'border-[#FBBF24]/50 bg-[#1E293B]'
+                      : 'border-[#334155] bg-[#111827]'
+                  }`}
+                >
+                  <p className="text-xs font-bold text-white">{sport.name}</p>
+                  <p className="text-[10px] text-[#94A3B8] mt-1 leading-tight">
+                    {sport.name === 'Badminton' ? 'Arena & Profile' : 'Profile Support'}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. HOW PRATIBHASCAN WORKS */}
-      <section id="how-it-works" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <Badge variant="teal">Standardized Workflow</Badge>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-            How PratibhaScan Works
+      {/* SECTION 7 — REAL PRODUCT SHOWCASE */}
+      <section id="showcase" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="inline-block rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#3B82F6]">
+            Product Experience
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Inside the PratibhaScan Platform
           </h2>
-          <p className="text-sm sm:text-base text-navy-600">
-            A three-step methodology ensuring data authenticity and rigorous athletic evaluation.
+          <p className="text-sm sm:text-base text-[#94A3B8]">
+            Explore the core workspaces across our web dashboards and Android ecosystem.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-          <div className="p-6 rounded-2xl bg-white border border-navy-200/90 shadow-subtle space-y-4">
-            <div className="h-10 w-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-base">
-              01
-            </div>
-            <h3 className="text-lg font-bold text-navy-950">Standardized Field Testing</h3>
-            <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-              Coaches and certified evaluators execute standard physical protocols (sprint, jump, beep test, flexibility, squats) using documented calibration instructions and measurement rules.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-navy-200/90 shadow-subtle space-y-4">
-            <div className="h-10 w-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-base">
-              02
-            </div>
-            <h3 className="text-lg font-bold text-navy-950">Multi-Trial Verification</h3>
-            <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-              Each assessment captures 3 consecutive valid trials. Values are calculated against national age-group benchmarks, certified through independent secondary evaluator sign-off.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white border border-navy-200/90 shadow-subtle space-y-4">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-base">
-              03
-            </div>
-            <h3 className="text-lg font-bold text-navy-950">Structured Talent Passport</h3>
-            <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
-              Results consolidate into a standardized digital athletic profile, accessible by authorized sports boards and academies for scholarship review and national camp consideration.
-            </p>
-          </div>
-        </div>
+        <ProductShowcase />
       </section>
 
-      {/* 8. PRIVACY, ETHICS & GUARDIAN CONSENT */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-2xl border border-navy-200 bg-white p-8 sm:p-12 shadow-card space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
-            <div>
-              <Badge variant="teal">Governance &amp; Safeguards</Badge>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight mt-1">
-                Privacy, Ethics &amp; Assessment Integrity
+      {/* SECTION 8 — ATHLETE PERFORMANCE */}
+      <section className="border-y border-[#334155]/60 bg-[#0F172A]/60">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-block rounded-full border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+                Athlete Progress
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Every Assessment Tells a Story.
               </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-            <div className="space-y-2">
-              <p className="font-bold text-sm text-navy-900 flex items-center gap-1.5">
-                <Lock className="h-4 w-4 text-emerald-600" />
-                Minor Athlete Guardian Consent
+              <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                Track multi-trial physical test results alongside squat repetition sessions so athletes and coaches can observe changes over time with transparent, structured records.
               </p>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Athletes under 18 require verifiable guardian authorization prior to official assessment logging, ensuring complete adherence to national data protection standards.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <p className="font-bold text-sm text-navy-900 flex items-center gap-1.5">
-                <Users className="h-4 w-4 text-blue-600" />
-                Two-Person Evaluator Separation
-              </p>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Assessment sessions cannot be self-verified. Database security rules require an independent secondary coach to certify trial measurements before tier promotion.
-              </p>
+              <ul className="space-y-2.5 text-sm text-[#94A3B8]">
+                <li className="flex items-center gap-2.5">
+                  <Activity className="h-4 w-4 text-[#3B82F6] shrink-0" />
+                  <span>Multi-trial assessment history with best-score tracking</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <TrendingUp className="h-4 w-4 text-[#10B981] shrink-0" />
+                  <span>Exercise-wise progression and squat repetition logs</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Users className="h-4 w-4 text-[#FBBF24] shrink-0" />
+                  <span>Role-isolated dashboards for Athletes, Academies, and Institutions</span>
+                </li>
+              </ul>
             </div>
 
-            <div className="space-y-2">
-              <p className="font-bold text-sm text-navy-900 flex items-center gap-1.5">
-                <Eye className="h-4 w-4 text-teal-600" />
-                Zero Video Cloud Retention
-              </p>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                Computer vision models process video streams frame-by-frame on-device. No raw camera frames or biometric pixels are ever recorded, uploaded, or sold.
-              </p>
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-6 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#334155] pb-3">
+                  <span className="text-xs font-bold text-white">Performance Tracking Overview</span>
+                  <span className="text-[10px] text-[#94A3B8] bg-[#1E293B] px-2 py-0.5 rounded border border-[#334155]">
+                    Illustrative View
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl bg-[#1E293B] border border-[#334155] p-3.5">
+                    <p className="text-[11px] text-[#94A3B8]">Assessment Mode</p>
+                    <p className="text-sm font-bold text-white mt-1">3-Trial Recording</p>
+                  </div>
+                  <div className="rounded-xl bg-[#1E293B] border border-[#334155] p-3.5">
+                    <p className="text-[11px] text-[#94A3B8]">Verification</p>
+                    <p className="text-sm font-bold text-[#10B981] mt-1">Two-Person Review</p>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-[#020617] border border-[#334155] p-4 space-y-2">
+                  <p className="text-xs font-semibold text-white">Printable Athletic Passport</p>
+                  <p className="text-xs text-[#94A3B8]">
+                    Athletes can export a clean summary of their profile, biometrics, and verified test records directly from the Athlete Dashboard.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. GET STARTED CTA */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl border border-navy-200 bg-gradient-to-br from-navy-950 via-navy-900 to-blue-950 p-8 sm:p-14 text-white text-center space-y-6 shadow-elevated">
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 px-3.5 py-1 text-xs font-semibold text-blue-300 border border-blue-500/30">
-            <PratibhaScanIcon className="h-4 w-4" />
-            <span>PratibhaScan Sports Technology Platform</span>
+      {/* SECTION 9 — THE VAULT & TRUST */}
+      <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* The Vault Card */}
+          <div className="rounded-2xl border border-[#334155] bg-[#111827] p-7 sm:p-8 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3 py-1 text-xs font-semibold text-[#FBBF24]">
+              <FolderLock className="h-3.5 w-3.5" />
+              <span>The Vault</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Your Athletic Records, Organised.
+            </h2>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Keep your assessment reports, sporting documents, and certificates structured in one place. On Web, athletes can generate and print their standardized Athletic Passport; the Android ecosystem extends this with The Vault document view.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-3.5 flex items-start gap-2.5">
+                <FileText className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-bold text-white">Assessment Reports</p>
+                  <p className="text-[11px] text-[#94A3B8]">Printable Athletic Passport &amp; JSON session logs</p>
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-3.5 flex items-start gap-2.5">
+                <FolderLock className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-bold text-white">Organized Records</p>
+                  <p className="text-[11px] text-[#94A3B8]">Structured athlete profile &amp; affiliation history</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight text-white">
-            Ready to Standardize Sports Talent Identification?
+          {/* Privacy & Access Card */}
+          <div className="rounded-2xl border border-[#334155] bg-[#111827] p-7 sm:p-8 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-1 text-xs font-semibold text-[#10B981]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Privacy &amp; Data Handling</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Your Athletic Journey, Organised in One Place.
+            </h2>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Built with role-based access control, guardian consent workflows for minor athletes, and local browser-only camera processing for AI pose detection.
+            </p>
+            <div className="space-y-2.5 text-xs text-[#94A3B8]">
+              <div className="flex items-start gap-2.5">
+                <Lock className="h-4 w-4 text-[#10B981] shrink-0 mt-0.5" />
+                <span><strong className="text-white">Local Pose Processing:</strong> Camera frames in AI Pose Studio remain in your browser and are not uploaded.</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+                <span><strong className="text-white">Role-Based Access:</strong> Separate portals and permissions for Athlete, Academy, and Institution accounts.</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Users className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
+                <span><strong className="text-white">Two-Person Review:</strong> Evaluators cannot self-verify their own recorded assessment sessions.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10 — FINAL CALL TO ACTION */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-[#334155] bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#1E293B] p-8 sm:p-14 text-center space-y-6">
+          <div className="flex justify-center">
+            <BrandMark size="lg" />
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl mx-auto">
+            Your Sporting Potential Starts Here.
           </h2>
-
-          <p className="text-sm sm:text-base text-navy-300 max-w-2xl mx-auto leading-relaxed">
-            Configure your Athlete passport, manage your Academy cohort, or register your Institution sports board today with real-time pose tracking and auditable assessment integrity.
+          <p className="text-sm sm:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed">
+            Take the first step towards understanding and improving your sporting performance.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-            <Link to="/register">
-              <Button size="lg" variant="primary" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-md">
-                Create Free Account
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <Link to="/register" className="w-full sm:w-auto">
+              <Button
+                size="lg"
+                variant="primary"
+                className="w-full sm:w-auto bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold"
+              >
+                Get Started Free
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </Link>
-            <Link to="/dashboard/pose-detection">
+            <Link to="/login" className="w-full sm:w-auto">
               <Button
                 size="lg"
                 variant="outline"
-                className="text-white border-navy-600 hover:bg-navy-800"
+                className="w-full sm:w-auto border-[#334155] bg-[#1E293B] text-white hover:bg-[#334155]"
               >
-                <Camera className="h-4 w-4 mr-2 text-teal-400" />
-                Launch AI Camera
+                Sign In to Portal
               </Button>
             </Link>
-            <button
-              type="button"
-              onClick={() => setInquiryModalOpen(true)}
-              className="text-xs text-navy-300 hover:text-white underline pt-2 sm:pt-0"
-            >
-              Institutional Pilot Inquiries
-            </button>
           </div>
         </div>
       </section>
 
-      {/* Modal: Protocol Details View */}
+      {/* Protocol Details Modal */}
       {selectedProtocol && (
         <Modal
           isOpen={Boolean(selectedProtocolCode)}
@@ -625,7 +659,6 @@ export function LandingPage() {
                 {selectedProtocol.methodology}
               </p>
             </div>
-
             <div>
               <p className="font-bold text-navy-950 mb-1">Equipment Required:</p>
               <ul className="list-disc pl-5 space-y-1 text-navy-600">
@@ -634,7 +667,6 @@ export function LandingPage() {
                 ))}
               </ul>
             </div>
-
             <div className="pt-2 border-t border-navy-100 flex items-center justify-between text-xs text-navy-500">
               <span>Standard Reference:</span>
               <span className="font-semibold text-navy-800">{selectedProtocol.standardNormsReference}</span>
@@ -642,33 +674,6 @@ export function LandingPage() {
           </div>
         </Modal>
       )}
-
-      {/* Modal: Pilot Deployment Inquiry */}
-      <Modal
-        isOpen={inquiryModalOpen}
-        onClose={() => setInquiryModalOpen(false)}
-        title="PratibhaScan — Pilot &amp; Field Trials"
-        description="Partnership &amp; Deployment Information for Sports Academies &amp; Boards"
-        footerActions={
-          <Button variant="primary" size="sm" onClick={() => setInquiryModalOpen(false)}>
-            Close Notice
-          </Button>
-        }
-      >
-        <div className="space-y-3 text-xs sm:text-sm text-navy-700">
-          <p className="leading-relaxed">
-            Thank you for your interest in PratibhaScan. We are actively collaborating with state athletic federations, sports academies, and educational institutions for pilot deployments.
-          </p>
-          <div className="p-3.5 rounded-xl bg-navy-50 border border-navy-200 text-xs space-y-1">
-            <p className="font-bold text-navy-950">Direct Contact:</p>
-            <p className="text-navy-600">Email: pilot@pratibhascan.com</p>
-            <p className="text-navy-600">Product: PratibhaScan (AI Sports Talent Assessment Platform)</p>
-          </div>
-          <p className="text-xs text-navy-500 leading-relaxed">
-            Institutional sports bodies and academies receive priority onboarding for standardized talent scouting sessions and automated computer vision assessment trials.
-          </p>
-        </div>
-      </Modal>
     </div>
   );
 }

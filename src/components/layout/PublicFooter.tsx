@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Wordmark } from '@/components/brand/Wordmark';
+import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { BRAND } from '@/lib/constants';
-import { ShieldCheck, Mail, Globe, ArrowUpRight } from 'lucide-react';
+import { Mail, ArrowUpRight } from 'lucide-react';
 
 export function PublicFooter() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -19,153 +19,149 @@ export function PublicFooter() {
 
   return (
     <>
-      <footer className="border-t border-navy-200/80 bg-white text-navy-600 transition-colors">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-12">
+      <footer className="border-t border-[#334155] bg-[#020617] text-[#94A3B8]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             {/* Brand Column */}
-            <div className="md:col-span-2 space-y-4">
-              <Wordmark size="md" />
-              <p className="text-xs sm:text-sm text-navy-500 max-w-sm leading-relaxed">
-                {BRAND.tagline}. Designed to standardize physical fitness evaluations, eliminate subjectivity in scouting, and connect emerging athletes across India.
+            <div className="md:col-span-5 space-y-4">
+              <PratibhaScanLogo size="md" tone="dark" showTagline={true} />
+              <p className="text-sm text-[#94A3B8] max-w-sm leading-relaxed">
+                {BRAND.description}
               </p>
-              <div className="flex items-center gap-2 text-xs text-navy-400">
-                <ShieldCheck className="h-4 w-4 text-primary-600" />
-                <span>Standardized SAI &amp; Khelo India Protocols Reference</span>
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#334155] bg-[#111827] px-3 py-2 text-xs text-[#94A3B8]">
+                <Mail className="h-3.5 w-3.5 text-[#3B82F6]" />
+                <span>support@pratibhascan.com</span>
               </div>
             </div>
 
-            {/* Platform Columns */}
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-navy-900">
-                Three Roles
+            {/* Website Navigation */}
+            <div className="md:col-span-2 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-white">
+                Navigation
               </p>
-              <ul className="space-y-2 text-xs sm:text-sm">
+              <ul className="space-y-2.5 text-sm">
                 <li>
-                  <Link to="/dashboard/athlete" className="hover:text-primary-600 transition-colors">
-                    For Athletes
+                  <a href="/#home" className="hover:text-white transition-colors">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="/#platform" className="hover:text-white transition-colors">
+                    Platform
+                  </a>
+                </li>
+                <li>
+                  <a href="/#ai-technology" className="hover:text-white transition-colors">
+                    AI Technology
+                  </a>
+                </li>
+                <li>
+                  <a href="/#sports" className="hover:text-white transition-colors">
+                    Sports
+                  </a>
+                </li>
+                <li>
+                  <a href="/#how-it-works" className="hover:text-white transition-colors">
+                    How It Works
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Platform Links */}
+            <div className="md:col-span-3 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-white">
+                Platform
+              </p>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <Link to="/dashboard/athlete" className="hover:text-white transition-colors">
+                    Athlete Dashboard
                   </Link>
                 </li>
                 <li>
-                  <Link to="/dashboard/academy" className="hover:text-primary-600 transition-colors">
-                    For Academies
+                  <Link to="/dashboard/academy" className="hover:text-white transition-colors">
+                    Academy Portal
                   </Link>
                 </li>
                 <li>
-                  <Link to="/dashboard/institution" className="hover:text-primary-600 transition-colors">
-                    For Institutions &amp; Boards
+                  <Link to="/dashboard/institution" className="hover:text-white transition-colors">
+                    Institution Portal
                   </Link>
                 </li>
                 <li>
-                  <Link to="/dashboard/assessments" className="hover:text-primary-600 transition-colors">
-                    Assessment Battery
+                  <Link to="/dashboard/pose-detection" className="hover:text-white transition-colors">
+                    AI Pose Studio
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/login" className="hover:text-white transition-colors">
+                    Sign In
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/register"
+                    className="inline-flex items-center gap-1 font-semibold text-[#3B82F6] hover:text-[#60A5FA] transition-colors"
+                  >
+                    Get Started Free
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-navy-900">
-                Technology
+            {/* Legal & Policies */}
+            <div className="md:col-span-2 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-white">
+                Governance
               </p>
-              <ul className="space-y-2 text-xs sm:text-sm">
+              <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="#assessments" className="hover:text-primary-600 transition-colors">
-                    Standardized Biometrics
-                  </a>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      showPolicy(
+                        'Privacy Policy',
+                        'PratibhaScan follows data-minimization principles for athlete profiles and assessment records. Browser-based AI pose detection processes camera frames locally on your device without uploading raw video frames. Minor athlete records require verifiable guardian consent before official assessment verification.'
+                      )
+                    }
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    Privacy Policy
+                  </button>
                 </li>
                 <li>
-                  <a href="#how-it-works" className="hover:text-primary-600 transition-colors">
-                    Multi-Trial Verification
-                  </a>
-                </li>
-                <li>
-                  <a href="#platform" className="hover:text-primary-600 transition-colors">
-                    Computer Vision Pipeline
-                  </a>
-                </li>
-                <li>
-                  <Link to="/dashboard" className="text-primary-600 font-semibold hover:underline flex items-center gap-1">
-                    Internal Shell <ArrowUpRight className="h-3 w-3" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-navy-900">
-                Platform &amp; Support
-              </p>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                <li className="font-semibold text-navy-800">
-                  PratibhaScan Sports Tech
-                </li>
-                <li className="flex items-center gap-1.5 text-navy-500">
-                  <Globe className="h-3.5 w-3.5 text-navy-400" />
-                  <span>Karnataka, India</span>
-                </li>
-                <li className="flex items-center gap-1.5 text-navy-500">
-                  <Mail className="h-3.5 w-3.5 text-navy-400" />
-                  <span>support@pratibhascan.com</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      showPolicy(
+                        'Terms and Conditions',
+                        'PratibhaScan provides standardized physical assessment tracking and experimental AI movement-analysis tools. Automated pose and repetition measurements are assistive indicators and not medical or clinical diagnoses. Standard safety precautions must be followed during all physical testing.'
+                      )
+                    }
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    Terms &amp; Conditions
+                  </button>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Bottom Attribution & Legal */}
-          <div className="mt-12 border-t border-navy-100 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navy-400">
-            <p>
-              {BRAND.copyright} PratibhaScan — AI-Assisted Sports Talent Assessment &amp; Athlete Performance Platform.
-            </p>
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  showPolicy(
-                    'Privacy Standards & Data Governance',
-                    'PratibhaScan adheres to data minimization and secure storage principles for athletic records. Minor athlete biometrics require verified guardian consent in accordance with Indian personal data protection standards.'
-                  )
-                }
-                className="hover:text-navy-700 transition-colors cursor-pointer text-xs"
-              >
-                Privacy Standards
-              </button>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={() =>
-                  showPolicy(
-                    'Ethical AI & Fair Play Charter',
-                    'PratibhaScan is committed to objective, unbiased athletic evaluations. AI-assisted protocols serve exclusively to validate physical measurements and calibration, never to replace certified human coaches or establish arbitrary talent disqualifications.'
-                  )
-                }
-                className="hover:text-navy-700 transition-colors cursor-pointer text-xs"
-              >
-                Ethical AI &amp; Fair Play
-              </button>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={() =>
-                  showPolicy(
-                    'Terms of Platform Use',
-                    'PratibhaScan is a sports assessment and talent discovery tool. Standard operating procedures must be adhered to during all physical testing to prevent athletic injury.'
-                  )
-                }
-                className="hover:text-navy-700 transition-colors cursor-pointer text-xs"
-              >
-                Terms of Use
-              </button>
-            </div>
+          {/* Bottom Bar */}
+          <div className="mt-12 border-t border-[#334155]/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
+            <p>© 2026 PratibhaScan. All rights reserved.</p>
+            <p className="text-[#94A3B8]">AI-Powered Talent Assessment</p>
           </div>
         </div>
       </footer>
 
-      {/* Accessible Policy Modal */}
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         title={modalTitle}
-        description={`PratibhaScan Governance Standards — ${BRAND.name}`}
+        description={`PratibhaScan Platform Governance — ${BRAND.tagline}`}
         footerActions={
           <Button variant="outline" size="sm" onClick={() => setModalOpen(false)}>
             Close

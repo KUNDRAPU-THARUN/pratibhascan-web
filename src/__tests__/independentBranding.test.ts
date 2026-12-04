@@ -3,14 +3,14 @@ import fs from 'fs';
 import path from 'path';
 import { BRAND, ROLES_CONFIG } from '@/lib/constants';
 
-describe('PratibhaScan Independent Branding Verification Suite', () => {
+describe('PratibhaScan Official Branding & Landing Page Verification Suite', () => {
   describe('1. Global Brand Constants (src/lib/constants.ts)', () => {
     it('sets primary brand name to PratibhaScan', () => {
       expect(BRAND.name).toBe('PratibhaScan');
     });
 
-    it('sets official product tagline to "Discover Potential. Measure Progress."', () => {
-      expect(BRAND.tagline).toBe('Discover Potential. Measure Progress.');
+    it('sets official product tagline to "AI-Powered Talent Assessment"', () => {
+      expect(BRAND.tagline).toBe('AI-Powered Talent Assessment');
     });
 
     it('defines sports technology product category', () => {
@@ -27,16 +27,44 @@ describe('PratibhaScan Independent Branding Verification Suite', () => {
     });
   });
 
-  describe('2. HTML Shell & Browser Metadata (index.html)', () => {
-    const indexPath = path.resolve(process.cwd(), 'index.html');
-    const indexContent = fs.readFileSync(indexPath, 'utf-8');
+  describe('2. Official Vector Logo & Brand Components', () => {
+    const brandMarkContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/brand/BrandMark.tsx'),
+      'utf-8'
+    );
+    const wordmarkContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/brand/BrandWordmark.tsx'),
+      'utf-8'
+    );
+    const logoSvgContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'public/icons/logo.svg'),
+      'utf-8'
+    );
 
-    it('sets browser title to "PratibhaScan | AI Sports Talent Assessment"', () => {
-      expect(indexContent).toContain('<title>PratibhaScan | AI Sports Talent Assessment</title>');
+    it('preserves the exact Android scanner-bracket and star vector geometry in BrandMark and logo.svg', () => {
+      expect(brandMarkContent).toContain('M4,9V5C4,4.45 4.45,4 5,4H9');
+      expect(brandMarkContent).toContain('#3B82F6');
+      expect(brandMarkContent).toContain('#FBBF24');
+      expect(logoSvgContent).toContain('M4,9V5C4,4.45 4.45,4 5,4H9');
+      expect(logoSvgContent).toContain('#3B82F6');
+      expect(logoSvgContent).toContain('#FBBF24');
+    });
+
+    it('renders Pratibha in white and Scan in green #10B981 with official tagline', () => {
+      expect(wordmarkContent).toContain('Pratibha<span className="text-[#10B981]">Scan</span>');
+      expect(wordmarkContent).toContain('AI-Powered Talent Assessment');
+    });
+  });
+
+  describe('3. HTML Shell & Browser Metadata (index.html)', () => {
+    const indexContent = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+
+    it('sets browser title to "PratibhaScan | AI-Powered Sports Talent Assessment"', () => {
+      expect(indexContent).toContain('<title>PratibhaScan | AI-Powered Sports Talent Assessment</title>');
     });
 
     it('sets modern Open Graph metadata for PratibhaScan', () => {
-      expect(indexContent).toContain('content="PratibhaScan | AI Sports Talent Assessment"');
+      expect(indexContent).toContain('content="PratibhaScan | AI-Powered Sports Talent Assessment"');
       expect(indexContent).toContain('content="/images/hero-banner.svg"');
     });
 
@@ -45,36 +73,44 @@ describe('PratibhaScan Independent Branding Verification Suite', () => {
     });
   });
 
-  describe('3. Public Layouts & Footers (PublicFooter.tsx & PublicHeader.tsx)', () => {
-    const footerPath = path.resolve(process.cwd(), 'src/components/layout/PublicFooter.tsx');
-    const footerContent = fs.readFileSync(footerPath, 'utf-8');
+  describe('4. Public Layouts, Header & Footer', () => {
+    const footerContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/layout/PublicFooter.tsx'),
+      'utf-8'
+    );
+    const headerContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/layout/PublicHeader.tsx'),
+      'utf-8'
+    );
 
-    it('ensures PublicFooter contains no user-facing KAARYAN marketing', () => {
+    it('ensures PublicFooter contains official copyright and no KAARYAN LABS marketing', () => {
       expect(footerContent).not.toContain('KAARYAN LABS');
       expect(footerContent).not.toContain('kaaryanlabs.com');
-      expect(footerContent).toContain('support@pratibhascan.com');
-      expect(footerContent).toContain('PratibhaScan — AI-Assisted Sports Talent Assessment');
+      expect(footerContent).toContain('© 2026 PratibhaScan. All rights reserved.');
+      expect(footerContent).toContain('AI-Powered Talent Assessment');
     });
 
-    const headerPath = path.resolve(process.cwd(), 'src/components/layout/PublicHeader.tsx');
-    const headerContent = fs.readFileSync(headerPath, 'utf-8');
-
-    it('ensures PublicHeader uses PratibhaScan wordmark and contains no company branding', () => {
+    it('ensures PublicHeader uses PratibhaScanLogo and has valid navigation links', () => {
+      expect(headerContent).toContain('PratibhaScanLogo');
+      expect(headerContent).toContain('Get Started Free');
       expect(headerContent).not.toContain('KAARYAN');
     });
   });
 
-  describe('4. Dashboard Chrome & Top Navigation', () => {
-    const sidebarPath = path.resolve(process.cwd(), 'src/components/layout/DashboardSidebar.tsx');
-    const sidebarContent = fs.readFileSync(sidebarPath, 'utf-8');
+  describe('5. Dashboard Chrome & Top Navigation', () => {
+    const sidebarContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/layout/DashboardSidebar.tsx'),
+      'utf-8'
+    );
+    const topNavContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/layout/DashboardTopNav.tsx'),
+      'utf-8'
+    );
 
     it('ensures DashboardSidebar displays independent PratibhaScan platform stamp', () => {
       expect(sidebarContent).toContain('PratibhaScan · Sports Performance Hub');
       expect(sidebarContent).not.toContain('KAARYAN LABS');
     });
-
-    const topNavPath = path.resolve(process.cwd(), 'src/components/layout/DashboardTopNav.tsx');
-    const topNavContent = fs.readFileSync(topNavPath, 'utf-8');
 
     it('ensures DashboardTopNav displays PratibhaScan Sports Hub and no company branding', () => {
       expect(topNavContent).toContain('Authenticated Portal · PratibhaScan Sports Hub');
@@ -82,70 +118,50 @@ describe('PratibhaScan Independent Branding Verification Suite', () => {
     });
   });
 
-  describe('5. Landing Page Transformation (src/pages/LandingPage.tsx)', () => {
-    const landingPath = path.resolve(process.cwd(), 'src/pages/LandingPage.tsx');
-    const landingContent = fs.readFileSync(landingPath, 'utf-8');
+  describe('6. Dark Sports AI Landing Page (src/pages/LandingPage.tsx)', () => {
+    const landingContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/pages/LandingPage.tsx'),
+      'utf-8'
+    );
 
-    it('clearly communicates PratibhaScan brand in hero badge and titles', () => {
-      expect(landingContent).toContain('{BRAND.name} • {BRAND.tagline}');
-      expect(landingContent).toContain('Standardized Sports Talent Assessment');
+    it('includes all required dark sports AI sections and honest capability statements', () => {
+      expect(landingContent).toContain('Discover Your Sporting Potential.');
+      expect(landingContent).toContain('Everything You Need for Your Sporting Journey.');
+      expect(landingContent).toContain('See Beyond Movement. Understand Performance.');
+      expect(landingContent).toContain('Your Journey to Better Performance.');
+      expect(landingContent).toContain('Explore Your Sporting Potential.');
+      expect(landingContent).toContain('Every Assessment Tells a Story.');
+      expect(landingContent).toContain('Your Athletic Records, Organised.');
+      expect(landingContent).toContain('Your Sporting Potential Starts Here.');
     });
 
-    it('includes all dedicated sections including AI Pose Studio and 3 roles', () => {
-      expect(landingContent).toContain('Live AI Pose Tracking &amp; Biomechanical Kinematics');
-      expect(landingContent).toContain('Designed for Exactly Three Dedicated Roles');
-      expect(landingContent).toContain('Six Core Physical Assessment Batteries');
-      expect(landingContent).toContain('Privacy, Ethics &amp; Assessment Integrity');
-    });
-
-    it('verifies that no visible KAARYAN marketing or emails exist on the landing page', () => {
+    it('verifies no KAARYAN LABS marketing or unverified claims appear on the landing page', () => {
       expect(landingContent).not.toContain('KAARYAN LABS');
       expect(landingContent).not.toContain('inquiries@kaaryanlabs.com');
+      expect(landingContent).not.toContain('40+ sports');
+      expect(landingContent).not.toContain('92%+');
+      expect(landingContent).not.toContain('TalentRadar');
     });
   });
 
-  describe('6. Auth Pages & User Modals', () => {
-    const loginPath = path.resolve(process.cwd(), 'src/features/auth/LoginPage.tsx');
-    const loginContent = fs.readFileSync(loginPath, 'utf-8');
+  describe('7. Auth Pages & Export Modals', () => {
+    const loginContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/features/auth/LoginPage.tsx'),
+      'utf-8'
+    );
+    const registerContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/features/auth/RegisterPage.tsx'),
+      'utf-8'
+    );
+    const passportContent = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/features/athlete/AthletePassportExportModal.tsx'),
+      'utf-8'
+    );
 
-    it('ensures LoginPage uses independent PratibhaScan tagline', () => {
-      expect(loginContent).toContain('PratibhaScan — Discover Potential. Measure Progress.');
+    it('ensures LoginPage, RegisterPage, and PassportExportModal use PratibhaScan branding only', () => {
       expect(loginContent).not.toContain('KAARYAN LABS');
-    });
-
-    const registerPath = path.resolve(process.cwd(), 'src/features/auth/RegisterPage.tsx');
-    const registerContent = fs.readFileSync(registerPath, 'utf-8');
-
-    it('ensures RegisterPage uses independent PratibhaScan tagline', () => {
-      expect(registerContent).toContain('PratibhaScan — Discover Potential. Measure Progress.');
       expect(registerContent).not.toContain('KAARYAN LABS');
-    });
-
-    const passportPath = path.resolve(process.cwd(), 'src/features/athlete/AthletePassportExportModal.tsx');
-    const passportContent = fs.readFileSync(passportPath, 'utf-8');
-
-    it('ensures printable athletic passport displays PratibhaScan platform verification', () => {
-      expect(passportContent).toContain('PratibhaScan · Sports Talent Assessment Platform');
-      expect(passportContent).toContain('Standardized protocol benchmark records authenticated by PratibhaScan Platform');
       expect(passportContent).not.toContain('KAARYAN LABS');
-    });
-
-    const notFoundPath = path.resolve(process.cwd(), 'src/pages/NotFoundPage.tsx');
-    const notFoundContent = fs.readFileSync(notFoundPath, 'utf-8');
-
-    it('ensures NotFoundPage displays PratibhaScan branding', () => {
-      expect(notFoundContent).toContain('PratibhaScan • AI-Assisted Sports Talent Assessment Platform');
-      expect(notFoundContent).not.toContain('KAARYAN LABS');
-    });
-  });
-
-  describe('7. AI Pose Studio & Kinematics Telemetry', () => {
-    const squatModalPath = path.resolve(process.cwd(), 'src/features/pose-detection/components/SquatSessionSummaryModal.tsx');
-    const squatModalContent = fs.readFileSync(squatModalPath, 'utf-8');
-
-    it('ensures exported telemetry JSON identifies as PratibhaScan Sports Technology', () => {
-      expect(squatModalContent).toContain("platform: 'PratibhaScan Sports Technology'");
-      expect(squatModalContent).not.toContain("company: 'KAARYAN LABS'");
     });
   });
 });

@@ -1,23 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="psGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1736" />
-      <stop offset="50%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#06B6A8" />
-    </linearGradient>
-    <linearGradient id="pulseGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#22C55E" />
-    </linearGradient>
-  </defs>
-  <!-- Background Shield/Rounded Tile -->
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#psGrad)" />
-  
-  <!-- Concentric Target Radar / Scan Rings -->
-  <circle cx="32" cy="32" r="22" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="0.4" />
-  <circle cx="32" cy="32" r="14" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.6" />
-  
-  <!-- Kinetic Motion Chevron / Athletic Talent Bolt -->
-  <path d="M34 16 L22 34 L32 34 L30 48 L42 30 L32 30 Z" fill="#FFFFFF" />
-  <circle cx="32" cy="32" r="3" fill="url(#pulseGrad)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="none">
+  <rect width="24" height="24" rx="5" fill="#020617" />
+  <path d="M4,9V5C4,4.45 4.45,4 5,4H9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15,4H19C19.55,4 20,4.45 20,5V9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M4,15V19C4,19.55 4.45,20 5,20H9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15,20H19C19.55,20 20,19.55 20,19V15" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12,15.27L16.18,18L14.54,12.97L19,9.24L13.81,8.63L12,4L10.19,8.63L5,9.24L9.46,12.97L7.82,18L12,15.27Z" fill="#FBBF24" />
 </svg>

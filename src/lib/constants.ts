@@ -2,11 +2,11 @@ import { AssessmentProtocol, RoleConfig } from '@/types';
 
 export const BRAND = {
   name: 'PratibhaScan',
-  tagline: 'Discover Potential. Measure Progress.',
+  tagline: 'AI-Powered Talent Assessment',
   category: 'AI-Assisted Sports Talent Assessment & Athlete Performance Platform',
   version: '2.0.0',
   description:
-    'A standardized sports technology platform unifying biometric assessments, athletic benchmarking, and talent discovery across Athletes, Academies, and Institutions.',
+    'Discover your sporting potential with PratibhaScan. Explore AI-powered movement analysis, sports assessment and athlete performance tracking.',
   copyright: `© ${new Date().getFullYear()} PratibhaScan. All rights reserved.`,
 } as const;
 

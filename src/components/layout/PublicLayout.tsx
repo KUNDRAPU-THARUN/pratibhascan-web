@@ -4,7 +4,7 @@ import { PublicFooter } from './PublicFooter';
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-navy-50 font-sans text-navy-900 selection:bg-primary-500 selection:text-white">
+    <div className="flex min-h-screen flex-col bg-[#020617] font-sans text-white selection:bg-[#3B82F6] selection:text-white">
       <PublicHeader />
       <main className="flex-1">
         <Outlet />
