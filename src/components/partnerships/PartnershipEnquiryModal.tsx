@@ -81,6 +81,18 @@ export function PartnershipEnquiryModal({ isOpen, onClose }: PartnershipEnquiryM
       return;
     }
 
+    const dedupeKey = `ps_enquiry_${parsed.data.officialEmail.toLowerCase()}_${parsed.data.organisationName.toLowerCase()}`;
+    if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(dedupeKey)) {
+      setErrors({
+        officialEmail:
+          'An enquiry for this organisation and email was already submitted in this session.',
+      });
+      return;
+    }
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(dedupeKey, new Date().toISOString());
+    }
+
     setSubmitted(true);
   };
 

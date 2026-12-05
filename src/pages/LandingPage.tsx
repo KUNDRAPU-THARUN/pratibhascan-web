@@ -731,6 +731,50 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* SECTION 9B — AI TRANSPARENCY, FAQ & SUPPORT */}
+      <section id="faq" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[#334155] bg-[#111827] p-7 sm:p-9 space-y-6">
+          <div className="space-y-2">
+            <span className="inline-block rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#3B82F6]">
+              Transparency &amp; Support
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xs sm:text-sm text-[#94A3B8]">
+              Clear answers on AI assessment scope, privacy, camera setup, and organisation onboarding.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-4 space-y-1.5">
+              <p className="font-bold text-white">What does the AI Pose Assessment do—and not do?</p>
+              <p className="text-[#94A3B8] leading-relaxed">
+                It provides 2D monocular camera estimates for bodyweight squat posture and repetition tracking locally in your browser. It is not a medical diagnosis, injury predictor, or certified 3D biomechanics lab replacement.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-4 space-y-1.5">
+              <p className="font-bold text-white">How are AI estimates different from verified results?</p>
+              <p className="text-[#94A3B8] leading-relaxed">
+                AI Pose Studio metrics are assistive 2D indicators kept in browser memory. Official physical battery records require multi-trial entry and two-person organisation verification.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-4 space-y-1.5">
+              <p className="font-bold text-white">What if my camera fails to start or tracking drops?</p>
+              <p className="text-[#94A3B8] leading-relaxed">
+                Allow browser camera permissions, stand 6–9 ft back in even lighting with full-body visibility, and ensure only one athlete is in frame.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-4 space-y-1.5">
+              <p className="font-bold text-white">How can academies or institutions request a pilot demo?</p>
+              <p className="text-[#94A3B8] leading-relaxed">
+                Register directly as an Academy or Institution, or submit an enquiry via the footer Partnership Enquiry form. Submitting an enquiry starts a review conversation and does not imply an active partnership.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 10 — FINAL CALL TO ACTION */}
       <section className="mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-[#334155] bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#1E293B] p-8 sm:p-14 text-center space-y-6">
