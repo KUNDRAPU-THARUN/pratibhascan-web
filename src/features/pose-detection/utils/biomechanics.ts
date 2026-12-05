@@ -27,6 +27,10 @@ import { JointAngles, SquatDepthClassification, TrackedSide } from '../types/squ
 export const POSE_LANDMARKS = {
   LEFT_SHOULDER: 11,
   RIGHT_SHOULDER: 12,
+  LEFT_ELBOW: 13,
+  RIGHT_ELBOW: 14,
+  LEFT_WRIST: 15,
+  RIGHT_WRIST: 16,
   LEFT_HIP: 23,
   RIGHT_HIP: 24,
   LEFT_KNEE: 25,
@@ -365,5 +369,244 @@ export function calculateSquatAngles(
     depthProxy: finalDepthProxy,
     leftConfidence,
     rightConfidence,
+  };
+}
+
+/**
+ * Calculates 2D planar shoulder angle (Hip -> Shoulder -> Elbow) in degrees [0, 180].
+ */
+export function calculateShoulderAngle(
+  hip: Point2D | null | undefined,
+  shoulder: Point2D | null | undefined,
+  elbow: Point2D | null | undefined
+): number | null {
+  return calculateJointAngle(hip, shoulder, elbow);
+}
+
+/**
+ * Calculates 2D planar elbow angle (Shoulder -> Elbow -> Wrist) in degrees [0, 180].
+ */
+export function calculateElbowAngle(
+  shoulder: Point2D | null | undefined,
+  elbow: Point2D | null | undefined,
+  wrist: Point2D | null | undefined
+): number | null {
+  return calculateJointAngle(shoulder, elbow, wrist);
+}
+
+export interface BilateralSymmetryResult {
+  asymmetryDeg: number;
+  symmetryPercent: number;
+  status: 'balanced' | 'mild_asymmetry' | 'notable_asymmetry';
+}
+
+/**
+ * Compares left and right planar joint angles to quantify left-right movement symmetry.
+ * Note: 2D camera projection perspective may introduce apparent asymmetry if the subject is rotated relative to the lens.
+ */
+export function calculateBilateralSymmetry(
+  leftAngle: number | null | undefined,
+  rightAngle: number | null | undefined
+): BilateralSymmetryResult | null {
+  if (
+    leftAngle === null ||
+    leftAngle === undefined ||
+    rightAngle === null ||
+    rightAngle === undefined ||
+    !Number.isFinite(leftAngle) ||
+    !Number.isFinite(rightAngle)
+  ) {
+    return null;
+  }
+
+  const maxAngle = Math.max(Math.abs(leftAngle), Math.abs(rightAngle));
+  const asymmetryDeg = Math.round(Math.abs(leftAngle - rightAngle) * 10) / 10;
+  const symmetryPercent =
+    maxAngle < 1e-6 ? 100 : Math.max(0, Math.round((1 - asymmetryDeg / maxAngle) * 1000) / 10);
+
+  const status: BilateralSymmetryResult['status'] =
+    asymmetryDeg <= 8
+      ? 'balanced'
+      : asymmetryDeg <= 15
+      ? 'mild_asymmetry'
+      : 'notable_asymmetry';
+
+  return { asymmetryDeg, symmetryPercent, status };
+}
+
+export interface FrameLandmarkQuality {
+  isReliable: boolean;
+  averageVisibility: number;
+  missingCount: number;
+  status: 'good' | 'low_confidence' | 'insufficient';
+}
+
+/**
+ * Confidence-aware frame quality validator for required BlazePose landmark indices.
+ */
+export function evaluateFrameLandmarkQuality(
+  landmarks: NormalizedLandmark[] | null | undefined,
+  requiredIndices: number[],
+  minVisibility = 0.5
+): FrameLandmarkQuality {
+  if (!landmarks || landmarks.length === 0 || requiredIndices.length === 0) {
+    return {
+      isReliable: false,
+      averageVisibility: 0,
+      missingCount: requiredIndices.length,
+      status: 'insufficient',
+    };
+  }
+
+  let visibilitySum = 0;
+  let missingCount = 0;
+
+  for (const idx of requiredIndices) {
+    const lm = landmarks[idx];
+    const vis = lm?.visibility ?? 0;
+    if (!lm || !Number.isFinite(lm.x) || !Number.isFinite(lm.y) || vis < minVisibility) {
+      missingCount++;
+    }
+    visibilitySum += Number.isFinite(vis) ? vis : 0;
+  }
+
+  const averageVisibility = Math.round((visibilitySum / requiredIndices.length) * 100) / 100;
+
+  if (missingCount === 0 && averageVisibility >= minVisibility) {
+    return { isReliable: true, averageVisibility, missingCount, status: 'good' };
+  }
+
+  if (missingCount < requiredIndices.length && averageVisibility >= minVisibility * 0.6) {
+    return { isReliable: false, averageVisibility, missingCount, status: 'low_confidence' };
+  }
+
+  return { isReliable: false, averageVisibility, missingCount, status: 'insufficient' };
+}
+
+export interface RangeOfMotionResult {
+  minDeg: number;
+  maxDeg: number;
+  romDeg: number;
+  sampleCount: number;
+  is2DEstimate: true;
+  limitationNote: string;
+}
+
+/**
+ * Computes 2D planar Range of Motion (ROM) across a sequence of valid joint angles.
+ * Filters out non-finite values safely.
+ */
+export function calculateRangeOfMotion(
+  angles: Array<number | null | undefined>
+): RangeOfMotionResult | null {
+  const valid = angles.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (valid.length === 0) return null;
+
+  const minDeg = Math.round(Math.min(...valid) * 10) / 10;
+  const maxDeg = Math.round(Math.max(...valid) * 10) / 10;
+  const romDeg = Math.round((maxDeg - minDeg) * 10) / 10;
+
+  return {
+    minDeg,
+    maxDeg,
+    romDeg,
+    sampleCount: valid.length,
+    is2DEstimate: true,
+    limitationNote: '2D monocular image-plane estimate; not calibrated to physical centimetres or 3D rotation.',
+  };
+}
+
+export interface MovementTempoResult {
+  descentSec: number;
+  bottomHoldSec: number;
+  ascentSec: number;
+  totalDurationMs: number;
+  tempoLabel: string;
+}
+
+/**
+ * Formats repetition phase durations into a readable eccentric:pause:concentric tempo summary.
+ */
+export function calculateMovementTempo(
+  descentMs: number | null | undefined,
+  bottomHoldMs: number | null | undefined,
+  ascentMs: number | null | undefined
+): MovementTempoResult | null {
+  const d = typeof descentMs === 'number' && Number.isFinite(descentMs) && descentMs >= 0 ? descentMs : 0;
+  const b = typeof bottomHoldMs === 'number' && Number.isFinite(bottomHoldMs) && bottomHoldMs >= 0 ? bottomHoldMs : 0;
+  const a = typeof ascentMs === 'number' && Number.isFinite(ascentMs) && ascentMs >= 0 ? ascentMs : 0;
+  const totalDurationMs = Math.round(d + b + a);
+
+  if (totalDurationMs === 0) return null;
+
+  const descentSec = Math.round((d / 1000) * 10) / 10;
+  const bottomHoldSec = Math.round((b / 1000) * 10) / 10;
+  const ascentSec = Math.round((a / 1000) * 10) / 10;
+
+  return {
+    descentSec,
+    bottomHoldSec,
+    ascentSec,
+    totalDurationMs,
+    tempoLabel: `${descentSec.toFixed(1)}s : ${bottomHoldSec.toFixed(1)}s : ${ascentSec.toFixed(1)}s`,
+  };
+}
+
+export interface MovementConsistencyResult {
+  mean: number;
+  stdDev: number;
+  coefficientOfVariationPercent: number;
+  sampleCount: number;
+}
+
+/**
+ * Computes statistical movement consistency across repeated measurements.
+ */
+export function calculateMovementConsistency(
+  values: Array<number | null | undefined>
+): MovementConsistencyResult | null {
+  const valid = values.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (valid.length === 0) return null;
+
+  const mean = valid.reduce((acc, v) => acc + v, 0) / valid.length;
+  const variance = valid.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / valid.length;
+  const stdDev = Math.sqrt(variance);
+  const cv = Math.abs(mean) < 1e-6 ? 0 : (stdDev / Math.abs(mean)) * 100;
+
+  return {
+    mean: Math.round(mean * 10) / 10,
+    stdDev: Math.round(stdDev * 10) / 10,
+    coefficientOfVariationPercent: Math.round(cv * 10) / 10,
+    sampleCount: valid.length,
+  };
+}
+
+export interface PostureStabilityResult {
+  meanTrunkDeg: number;
+  trunkRangeDeg: number;
+  stabilityStatus: 'steady' | 'moderate_variation' | 'high_variation';
+  is2DEstimate: true;
+  limitationNote: string;
+}
+
+/**
+ * Evaluates 2D trunk inclination stability across a movement sequence.
+ */
+export function calculatePostureStability(
+  trunkAngles: Array<number | null | undefined>
+): PostureStabilityResult | null {
+  const rom = calculateRangeOfMotion(trunkAngles);
+  const consistency = calculateMovementConsistency(trunkAngles);
+  if (!rom || !consistency) return null;
+
+  const stabilityStatus: PostureStabilityResult['stabilityStatus'] =
+    rom.romDeg <= 12 ? 'steady' : rom.romDeg <= 25 ? 'moderate_variation' : 'high_variation';
+
+  return {
+    meanTrunkDeg: consistency.mean,
+    trunkRangeDeg: rom.romDeg,
+    stabilityStatus,
+    is2DEstimate: true,
+    limitationNote: '2D planar torso inclination estimate; sensitive to camera yaw relative to athlete.',
   };
 }

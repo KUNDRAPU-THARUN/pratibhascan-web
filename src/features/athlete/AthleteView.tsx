@@ -14,6 +14,13 @@ import { AthleteEditModal } from './AthleteEditModal';
 import { AthletePassportExportModal } from './AthletePassportExportModal';
 import { MinorSafeguardBanner } from './MinorSafeguardBanner';
 import {
+  generateAthletePerformanceSummary,
+  generateAdaptiveRecommendations,
+} from './performanceIntelligence';
+import { AthleteDevelopmentWorkspace } from './AthleteDevelopmentWorkspace';
+import { CompetitionsHubCard } from '@/features/competitions/CompetitionsHubCard';
+import { AnalyticsDashboardSection } from '@/features/analytics/AnalyticsDashboardSection';
+import {
   Activity,
   Zap,
   Flame,
@@ -798,6 +805,117 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
               ))}
             </div>
           )}
+        </Card>
+      </section>
+
+      {/* Personalised Performance Insights & Adaptive Focus */}
+      {(() => {
+        const perfSummary = generateAthletePerformanceSummary(data);
+        const recommendations = generateAdaptiveRecommendations(perfSummary);
+        return (
+          <section id="performance-insights" className="pt-2">
+            <Card className="border-navy-200 bg-white p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy-100 pb-3">
+                <div>
+                  <h3 className="text-base font-bold text-navy-900">
+                    Personalised Performance Insights
+                  </h3>
+                  <p className="text-xs text-navy-500">
+                    Explainable summary from your own recorded assessment history. Assistive guidance only.
+                  </p>
+                </div>
+                <Badge variant="default" className="text-[10px]">
+                  {perfSummary.totalSessions} Session(s) • {perfSummary.verifiedSessions} Verified
+                </Badge>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div className="rounded-xl border border-navy-200 bg-navy-50/50 p-4 space-y-2">
+                  <p className="font-bold text-navy-900">Observed History</p>
+                  <ul className="space-y-1.5 text-navy-700 list-disc pl-4">
+                    {perfSummary.observedHighlights.map((highlight, idx) => (
+                      <li key={idx}>{highlight}</li>
+                    ))}
+                  </ul>
+                  <p className="text-[11px] text-navy-500 pt-1">{perfSummary.dataCompletenessNote}</p>
+                </div>
+
+                <div className="rounded-xl border border-primary-200 bg-primary-50/40 p-4 space-y-2">
+                  <p className="font-bold text-navy-900">Adaptive Practice Focus</p>
+                  <div className="space-y-2">
+                    {recommendations.slice(0, 2).map((rec) => (
+                      <div key={rec.id} className="rounded-lg bg-white border border-navy-200/80 p-2.5 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-navy-900">{rec.title}</span>
+                          <Badge variant="default" className="text-[10px] capitalize">
+                            {rec.difficultyLevel}
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-navy-700">{rec.practiceFocus}</p>
+                        <p className="text-[10px] text-navy-500">Evidence: {rec.evidence}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </section>
+        );
+      })()}
+
+      {/* Athlete Development, Goals, Calendar & Assistant */}
+      <AthleteDevelopmentWorkspace athlete={data} />
+
+      {/* Competitions, Challenges & Achievements */}
+      <CompetitionsHubCard
+        role="athlete"
+        actorId={data.id}
+        actorName={data.fullName}
+        sportFocus={data.primarySport}
+        isMinor={data.isMinor}
+        verifiedAssessmentCount={data.assessmentSessions.filter((s) => s.verified).length}
+      />
+
+      {/* Performance Analytics & Trends */}
+      <AnalyticsDashboardSection role="athlete" athlete={data} />
+
+      {/* Data Provenance & Discovery Visibility */}
+      <section id="provenance" className="pt-2">
+        <Card className="border-navy-200 bg-white p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy-100 pb-3">
+            <div>
+              <h3 className="text-base font-bold text-navy-900">
+                Record Provenance &amp; Discovery Visibility
+              </h3>
+              <p className="text-xs text-navy-500">
+                Clear separation between self-reported details, verified assessments, and assistive AI indicators.
+              </p>
+            </div>
+            <Badge variant="default" className="text-[10px]">
+              Discovery: Private (Opt-Out Default)
+            </Badge>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-xl border border-navy-200 bg-navy-50/60 p-3.5 space-y-1">
+              <p className="font-bold text-navy-900">Self-Reported</p>
+              <p className="text-navy-600 leading-relaxed">
+                Biometrics (height, weight, wingspan), primary/secondary sport, and contact details entered by you.
+              </p>
+            </div>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-1">
+              <p className="font-bold text-emerald-900">Organisation-Verified</p>
+              <p className="text-emerald-800 leading-relaxed">
+                Multi-trial physical test results conducted and signed off by an authorized evaluator at an affiliated organisation.
+              </p>
+            </div>
+            <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 space-y-1">
+              <p className="font-bold text-amber-900">Assistive AI Indicator</p>
+              <p className="text-amber-800 leading-relaxed">
+                Pose Studio landmark and squat metrics are assistive indicators only — not official competition results or certifications.
+              </p>
+            </div>
+          </div>
         </Card>
       </section>
 

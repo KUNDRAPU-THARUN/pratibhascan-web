@@ -9,6 +9,8 @@
 
 import React, { useEffect } from 'react';
 import { SquatSessionMetrics } from '../types/squat.types';
+import { evaluateAssessmentQuality } from '../utils/assessmentQuality';
+import { generateExplainableSquatFeedback } from '../utils/movementIntelligence';
 import {
   X,
   Download,
@@ -82,6 +84,9 @@ export const SquatSessionSummaryModal: React.FC<SquatSessionSummaryModalProps> =
     completedReps.length > 0
       ? Math.max(...completedReps.map((r) => r.maxTrunkLeanAngle ?? 0))
       : null;
+
+  const qualityBreakdown = evaluateAssessmentQuality(metrics);
+  const explainableFeedback = generateExplainableSquatFeedback(metrics);
 
   // Client-side JSON download
   const handleExportJSON = () => {
@@ -318,6 +323,48 @@ export const SquatSessionSummaryModal: React.FC<SquatSessionSummaryModalProps> =
                 </table>
               </div>
             )}
+          </div>
+
+          {/* Assessment Quality & Explainable AI Feedback */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-navy-700">
+                Assessment Quality &amp; Explainable Feedback
+              </h4>
+              <Badge
+                variant={
+                  qualityBreakdown.qualityTier === 'high'
+                    ? 'success'
+                    : qualityBreakdown.qualityTier === 'moderate'
+                    ? 'default'
+                    : 'warning'
+                }
+                className="text-[10px] capitalize"
+              >
+                Tracking Quality: {qualityBreakdown.qualityTier} ({qualityBreakdown.trackingCoveragePercent}%)
+              </Badge>
+            </div>
+            <p className="text-[11px] text-navy-600">
+              {qualityBreakdown.cameraSuitabilityNote} {qualityBreakdown.reliabilityDisclaimer}
+            </p>
+            <div className="space-y-2">
+              {explainableFeedback.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-navy-200 bg-navy-50/50 p-3 space-y-1 text-xs"
+                >
+                  <p className="font-bold text-navy-900">{item.observation}</p>
+                  <p className="text-[11px] text-navy-700">
+                    <span className="font-semibold">Measurement:</span> {item.supportingMeasurement}
+                  </p>
+                  <p className="text-[11px] text-navy-600">{item.whyItMatters}</p>
+                  <p className="text-[11px] text-primary-700 font-medium">
+                    Suggested focus: {item.practiceCue}
+                  </p>
+                  <p className="text-[10px] text-navy-500">{item.confidenceNote}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Research & Limitations Advisory Note */}

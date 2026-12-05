@@ -4,12 +4,14 @@ import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { FeedbackModal } from '@/components/feedback/FeedbackModal';
+import { PartnershipEnquiryModal } from '@/components/partnerships/PartnershipEnquiryModal';
 import { BRAND } from '@/lib/constants';
 import { Mail, ArrowUpRight } from 'lucide-react';
 
 export function PublicFooter() {
   const [modalOpen, setModalOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [modalText, setModalText] = useState('');
 
@@ -161,6 +163,15 @@ export function PublicFooter() {
                     Send Feedback
                   </button>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setEnquiryOpen(true)}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    Institutional Enquiry
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
@@ -193,6 +204,11 @@ export function PublicFooter() {
         isOpen={feedbackOpen}
         onClose={() => setFeedbackOpen(false)}
         roleContext="public"
+      />
+
+      <PartnershipEnquiryModal
+        isOpen={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
       />
     </>
   );

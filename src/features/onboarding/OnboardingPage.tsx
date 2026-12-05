@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/features/auth/AuthContext';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { updateLocalAccountProfile } from '@/features/auth/demoAccounts';
+import { INDIAN_STATE_NAMES } from '@/lib/indiaRegions';
+import { PROFILE_SPORT_NAMES } from '@/lib/sportsRegistry';
 import {
   athleteOnboardingSchema,
   academyOnboardingSchema,
@@ -22,43 +24,8 @@ import {
   LogOut,
 } from 'lucide-react';
 
-const COMMON_SPORTS = [
-  'Athletics',
-  'Badminton',
-  'Boxing',
-  'Wrestling',
-  'Swimming',
-  'Shooting',
-  'Archery',
-  'Weightlifting',
-  'Table Tennis',
-  'Football',
-  'Hockey',
-  'Basketball',
-  'Volleyball',
-  'Gymnastics',
-];
-
-const INDIAN_STATES = [
-  'Andhra Pradesh',
-  'Assam',
-  'Bihar',
-  'Delhi',
-  'Gujarat',
-  'Haryana',
-  'Karnataka',
-  'Kerala',
-  'Madhya Pradesh',
-  'Maharashtra',
-  'Odisha',
-  'Punjab',
-  'Rajasthan',
-  'Tamil Nadu',
-  'Telangana',
-  'Uttar Pradesh',
-  'Uttarakhand',
-  'West Bengal',
-];
+const COMMON_SPORTS = PROFILE_SPORT_NAMES;
+const INDIAN_STATES = INDIAN_STATE_NAMES;
 
 export function OnboardingPage() {
   const navigate = useNavigate();

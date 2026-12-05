@@ -17,6 +17,8 @@ import { InstitutionEditModal } from './InstitutionEditModal';
 import { StudentEnrollModal } from './StudentEnrollModal';
 import { StudentDetailInspectModal } from './StudentDetailInspectModal';
 import { OrgAssessmentCoordinationCard } from '@/components/dashboard/OrgAssessmentCoordinationCard';
+import { CompetitionsHubCard } from '@/features/competitions/CompetitionsHubCard';
+import { AnalyticsDashboardSection } from '@/features/analytics/AnalyticsDashboardSection';
 import { downloadCsvFile } from '@/lib/csvExport';
 import {
   Users,
@@ -838,7 +840,21 @@ export function InstitutionView({ isPreview = false }: InstitutionViewProps) {
         </CardContent>
       </Card>
 
+      {/* Group Analytics & Talent Intelligence */}
+      <AnalyticsDashboardSection
+        role="institution"
+        organisationId={data?.institution.id ?? 'institution-preview'}
+        organisationName={data?.institution.name ?? 'Institution Preview'}
+        members={students}
+      />
+
       {/* Institutional Assessment Coordination & CSV Reporting */}
+      <CompetitionsHubCard
+        role="institution"
+        actorId={data?.institution.id ?? 'institution-preview'}
+        actorName={data?.institution.name ?? 'Institution Preview'}
+      />
+
       <OrgAssessmentCoordinationCard
         orgLabel="Institution"
         members={students.map((stu) => ({

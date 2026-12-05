@@ -16,6 +16,8 @@ import { AcademyEditModal } from './AcademyEditModal';
 import { AffiliationInviteModal } from './AffiliationInviteModal';
 import { AthleteDetailInspectModal } from './AthleteDetailInspectModal';
 import { OrgAssessmentCoordinationCard } from '@/components/dashboard/OrgAssessmentCoordinationCard';
+import { CompetitionsHubCard } from '@/features/competitions/CompetitionsHubCard';
+import { AnalyticsDashboardSection } from '@/features/analytics/AnalyticsDashboardSection';
 import { downloadCsvFile } from '@/lib/csvExport';
 import {
   Users,
@@ -898,7 +900,21 @@ export function AcademyView({ isPreview = false }: AcademyViewProps) {
         </CardContent>
       </Card>
 
+      {/* Group Analytics & Talent Intelligence */}
+      <AnalyticsDashboardSection
+        role="academy"
+        organisationId={data?.academy.id ?? 'academy-preview'}
+        organisationName={data?.academy.name ?? 'Academy Preview'}
+        members={roster}
+      />
+
       {/* Cohort Comparative Benchmarking */}
+      <CompetitionsHubCard
+        role="academy"
+        actorId={data?.academy.id ?? 'academy-preview'}
+        actorName={data?.academy.name ?? 'Academy Preview'}
+      />
+
       <section id="cohort" className="pt-2">
         <Card className="border-navy-200 bg-navy-50/50 p-6 space-y-3">
           <div className="flex items-center justify-between">
