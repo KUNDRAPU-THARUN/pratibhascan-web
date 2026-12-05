@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Wordmark } from '@/components/brand/Wordmark';
+import { useNavigate } from 'react-router-dom';
+import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
@@ -58,95 +58,91 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-navy-50/60 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8">
-        <Link to="/" className="inline-block hover:opacity-95 transition-opacity">
-          <Wordmark size="lg" />
-        </Link>
+    <div className="min-h-screen flex flex-col justify-center items-center bg-[#020617] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8 flex flex-col items-center">
+        <PratibhaScanLogo size="lg" tone="dark" showTagline={true} />
       </div>
 
-      <Card className="w-full max-w-md shadow-card border-navy-200/90 bg-white">
-        <CardHeader className="space-y-1 pb-4">
-          <CardTitle className="text-2xl font-bold text-navy-900 tracking-tight">
+      <Card className="w-full max-w-md border-[#334155] bg-[#111827] shadow-2xl">
+        <CardHeader className="space-y-1 pb-4 border-b border-[#334155]/70">
+          <CardTitle className="text-2xl font-bold text-white tracking-tight">
             Create New Password
           </CardTitle>
-          <CardDescription className="text-sm text-navy-600">
+          <CardDescription className="text-sm text-[#94A3B8]">
             Choose a strong new password for your PratibhaScan account
           </CardDescription>
         </CardHeader>
 
         {isSuccess ? (
-          <CardContent className="space-y-4 pt-2 text-center">
-            <div className="rounded-xl bg-teal-50 border border-teal-200 p-4">
-              <CheckCircle2 className="h-10 w-10 text-primary-600 mx-auto mb-2" />
-              <h3 className="text-sm font-bold text-navy-900">Password Updated Successfully</h3>
-              <p className="text-xs text-navy-600 mt-1">
+          <CardContent className="space-y-4 pt-5 text-center">
+            <div className="rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 p-4">
+              <CheckCircle2 className="h-10 w-10 text-[#10B981] mx-auto mb-2" />
+              <h3 className="text-sm font-bold text-white">Password Updated Successfully</h3>
+              <p className="text-xs text-[#94A3B8] mt-1">
                 Your password has been changed. Redirecting you to the sign-in portal...
               </p>
             </div>
           </CardContent>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-5">
               {formError && (
                 <div
-                  className="rounded-lg bg-rose-50 border border-rose-200 p-3 flex items-start gap-3 text-rose-800 text-xs"
+                  className="rounded-xl bg-rose-500/10 border border-rose-500/40 p-3 flex items-start gap-3 text-rose-300 text-xs"
                   role="alert"
                 >
-                  <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+                  <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
                   <span className="font-medium">{formError}</span>
                 </div>
               )}
 
-              <div className="space-y-1">
-                <div className="relative">
-                  <Input
-                    id="new-password"
-                    type={showPassword ? 'text' : 'password'}
-                    label="New Password"
-                    placeholder="Min 8 characters (1 letter, 1 number)"
-                    autoComplete="new-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    error={errors.password}
-                    disabled={isSubmitting}
-                    className="pl-9 pr-10"
-                    required
-                  />
-                  <Lock className="absolute left-3 top-8.5 h-4 w-4 text-navy-400 pointer-events-none" />
+              <Input
+                id="new-password"
+                type={showPassword ? 'text' : 'password'}
+                tone="dark"
+                label="New Password"
+                placeholder="Min 8 characters (1 letter, 1 number)"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={errors.password}
+                disabled={isSubmitting}
+                leftIcon={<Lock className="h-4 w-4" />}
+                rightElement={
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-8.5 text-navy-400 hover:text-navy-700 transition-colors cursor-pointer"
+                    className="text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
-                </div>
-              </div>
+                }
+                required
+              />
 
-              <div className="space-y-1">
-                <Input
-                  id="confirm-password"
-                  type="password"
-                  label="Confirm New Password"
-                  placeholder="Re-enter new password"
-                  autoComplete="new-password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  error={errors.confirmPassword}
-                  disabled={isSubmitting}
-                  required
-                />
-              </div>
+              <Input
+                id="confirm-password"
+                type="password"
+                tone="dark"
+                label="Confirm New Password"
+                placeholder="Re-enter new password"
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                error={errors.confirmPassword}
+                disabled={isSubmitting}
+                leftIcon={<Lock className="h-4 w-4" />}
+                required
+              />
             </CardContent>
 
-            <CardFooter className="flex flex-col space-y-4 pt-2">
+            <CardFooter className="pt-2">
               <Button
                 type="submit"
                 variant="primary"
                 size="lg"
-                className="w-full font-semibold shadow-sm"
+                className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-sm"
                 isLoading={isSubmitting}
                 disabled={isSubmitting}
               >

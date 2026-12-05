@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { FeedbackModal } from '@/components/feedback/FeedbackModal';
 import { BRAND } from '@/lib/constants';
 import { Mail, ArrowUpRight } from 'lucide-react';
 
 export function PublicFooter() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [modalText, setModalText] = useState('');
 
@@ -48,6 +50,11 @@ export function PublicFooter() {
                 <li>
                   <a href="/#platform" className="hover:text-white transition-colors">
                     Platform
+                  </a>
+                </li>
+                <li>
+                  <a href="/#roles" className="hover:text-white transition-colors">
+                    Role Portals
                   </a>
                 </li>
                 <li>
@@ -123,7 +130,7 @@ export function PublicFooter() {
                     onClick={() =>
                       showPolicy(
                         'Privacy Policy',
-                        'PratibhaScan follows data-minimization principles for athlete profiles and assessment records. Browser-based AI pose detection processes camera frames locally on your device without uploading raw video frames. Minor athlete records require verifiable guardian consent before official assessment verification.'
+                        'What we collect: Account credentials (name, email, role) and profile/assessment records you or authorized evaluators submit. Why we collect it: To operate role-isolated Athlete, Academy, and Institution portals and track standardized physical assessments. Camera access: Required only when you launch AI Pose Studio; camera frames are processed locally inside your browser via MediaPipe and raw video frames are not uploaded. Minor safeguard: Minor athlete records include guardian consent notices. Contact: support@pratibhascan.com for privacy inquiries.'
                       )
                     }
                     className="hover:text-white transition-colors cursor-pointer text-left"
@@ -143,6 +150,15 @@ export function PublicFooter() {
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     Terms &amp; Conditions
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setFeedbackOpen(true)}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    Send Feedback
                   </button>
                 </li>
               </ul>
@@ -172,6 +188,12 @@ export function PublicFooter() {
           {modalText}
         </p>
       </Modal>
+
+      <FeedbackModal
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        roleContext="public"
+      />
     </>
   );
 }

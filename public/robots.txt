@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /forgot-password
+
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /preview
+
+Sitemap: https://pratibhascan-web.vercel.app/sitemap.xml

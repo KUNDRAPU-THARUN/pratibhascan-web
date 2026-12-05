@@ -127,11 +127,12 @@ describe('PratibhaScan Official Branding & Landing Page Verification Suite', () 
     it('includes all required dark sports AI sections and honest capability statements', () => {
       expect(landingContent).toContain('Discover Your Sporting Potential.');
       expect(landingContent).toContain('Everything You Need for Your Sporting Journey.');
-      expect(landingContent).toContain('See Beyond Movement. Understand Performance.');
+      expect(landingContent).toContain('AI That Helps You Understand Movement');
       expect(landingContent).toContain('Your Journey to Better Performance.');
-      expect(landingContent).toContain('Explore Your Sporting Potential.');
-      expect(landingContent).toContain('Every Assessment Tells a Story.');
-      expect(landingContent).toContain('Your Athletic Records, Organised.');
+      expect(landingContent).toContain('Train. Assess. Improve.');
+      expect(landingContent).toContain('Explore the PratibhaScan Experience');
+      expect(landingContent).toContain('See Your Progress Over Time');
+      expect(landingContent).toContain('Your Athletic Records in One Place');
       expect(landingContent).toContain('Your Sporting Potential Starts Here.');
     });
 

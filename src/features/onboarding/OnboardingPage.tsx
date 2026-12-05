@@ -409,35 +409,59 @@ export function OnboardingPage() {
         </div>
 
         {/* Progress & Welcome Banner */}
-        <div className="rounded-xl bg-white border border-navy-200/90 p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-navy-500">
-                Setup Stage
-              </span>
-              <Badge
-                variant={
-                  role === 'athlete'
-                    ? 'teal'
-                    : role === 'academy'
-                    ? 'blue'
-                    : 'default'
-                }
-              >
-                {role ? role.toUpperCase() : 'USER'}
-              </Badge>
+        <div className="rounded-xl bg-white border border-navy-200/90 p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-navy-500">
+                  Step 2 of 2 · Profile Setup
+                </span>
+                <Badge
+                  variant={
+                    role === 'athlete'
+                      ? 'teal'
+                      : role === 'academy'
+                      ? 'blue'
+                      : 'default'
+                  }
+                >
+                  {role ? role.toUpperCase() : 'USER'}
+                </Badge>
+              </div>
+              <h1 className="text-lg font-bold text-navy-900 mt-1">
+                Welcome to PratibhaScan, {profile?.full_name || user?.email}
+              </h1>
+              <p className="text-xs text-navy-600">
+                Complete your {role || 'account'} profile below to unlock your dedicated dashboard.
+              </p>
             </div>
-            <h1 className="text-lg font-bold text-navy-900 mt-1">
-              Welcome, {profile?.full_name || user?.email}
-            </h1>
-            <p className="text-xs text-navy-600">
-              Please finalize your profile details to activate your secure portal.
-            </p>
+            <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+              {role === 'athlete' && <User className="h-6 w-6" />}
+              {role === 'academy' && <Building2 className="h-6 w-6" />}
+              {role === 'institution' && <GraduationCap className="h-6 w-6" />}
+            </div>
           </div>
-          <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-            {role === 'athlete' && <User className="h-6 w-6" />}
-            {role === 'academy' && <Building2 className="h-6 w-6" />}
-            {role === 'institution' && <GraduationCap className="h-6 w-6" />}
+
+          {/* Step Progress Bar */}
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-navy-100 text-[11px]">
+            <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                ✓
+              </span>
+              <span>1. Account Created</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-primary-700 font-semibold">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary-100 text-primary-700 text-[10px] font-bold">
+                2
+              </span>
+              <span>2. Profile Details</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-navy-400 font-medium">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-navy-100 text-navy-500 text-[10px] font-bold">
+                3
+              </span>
+              <span>3. {role ? `${role.charAt(0).toUpperCase() + role.slice(1)} Dashboard` : 'Dashboard'}</span>
+            </div>
           </div>
         </div>
 

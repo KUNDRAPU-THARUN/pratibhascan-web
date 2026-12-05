@@ -148,12 +148,15 @@ export function DashboardSidebar({
             </p>
             {currentConfig.navigation.map((item) => {
               const Icon = iconMap[item.iconName] || User;
-              const isActive = location.pathname === item.path;
+              const targetPath = isPreview
+                ? item.path.replace('/dashboard', '/preview')
+                : item.path;
+              const isActive = location.pathname === targetPath;
 
               return (
                 <Link
                   key={item.path}
-                  to={item.path}
+                  to={targetPath}
                   onClick={onClose}
                   className={cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all',
@@ -175,11 +178,11 @@ export function DashboardSidebar({
               System Modules
             </p>
             <Link
-              to="/dashboard/assessments"
+              to={isPreview ? '/preview/assessments' : '/dashboard/assessments'}
               onClick={onClose}
               className={cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all',
-                location.pathname === '/dashboard/assessments'
+                location.pathname.includes('/assessments')
                   ? 'bg-primary-50 text-primary-700 font-bold'
                   : 'text-navy-600 hover:bg-navy-50 hover:text-navy-900'
               )}

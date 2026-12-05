@@ -16,6 +16,8 @@ import { INSTITUTION_TYPE_LABELS } from './institutionSchemas';
 import { InstitutionEditModal } from './InstitutionEditModal';
 import { StudentEnrollModal } from './StudentEnrollModal';
 import { StudentDetailInspectModal } from './StudentDetailInspectModal';
+import { OrgAssessmentCoordinationCard } from '@/components/dashboard/OrgAssessmentCoordinationCard';
+import { downloadCsvFile } from '@/lib/csvExport';
 import {
   Users,
   Building2,
@@ -835,6 +837,33 @@ export function InstitutionView({ isPreview = false }: InstitutionViewProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* Institutional Assessment Coordination & CSV Reporting */}
+      <OrgAssessmentCoordinationCard
+        orgLabel="Institution"
+        members={students.map((stu) => ({
+          id: stu.athleteId,
+          fullName: stu.fullName,
+          primarySport: stu.primarySport,
+          status: stu.status,
+          assessmentCount: stu.assessmentCount,
+        }))}
+        onExportCsv={() =>
+          downloadCsvFile(
+            `pratibhascan-institution-roster-${new Date().toISOString().slice(0, 10)}.csv`,
+            ['Student Name', 'Sport', 'Age', 'Status', 'Assessments Completed', '30m Acceleration', 'Vertical Jump'],
+            filteredStudents.map((stu) => [
+              stu.fullName,
+              stu.primarySport,
+              stu.age,
+              stu.status,
+              stu.assessmentCount,
+              stu.status === 'active' ? stu.latestSprint30m || '—' : 'Restricted',
+              stu.status === 'active' ? stu.latestVertJump || '—' : 'Restricted',
+            ])
+          )
+        }
+      />
 
       {/* Modals */}
       {isEditModalOpen && (

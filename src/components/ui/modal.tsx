@@ -25,8 +25,9 @@ export function Modal({
   const titleId = React.useId();
   const descId = React.useId();
   const modalRef = React.useRef<HTMLDivElement>(null);
+  const previousFocusRef = React.useRef<HTMLElement | null>(null);
 
-  // Close on Escape key
+  // Close on Escape key & manage focus
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -35,13 +36,20 @@ export function Modal({
     };
 
     if (isOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      requestAnimationFrame(() => {
+        modalRef.current?.focus();
+      });
     }
 
     return () => {
       document.body.style.overflow = 'unset';
       window.removeEventListener('keydown', handleKeyDown);
+      if (isOpen && previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen, onClose]);
 
@@ -71,8 +79,9 @@ export function Modal({
       {/* Modal Dialog Content */}
       <div
         ref={modalRef}
+        tabIndex={-1}
         className={cn(
-          'relative w-full max-h-[90vh] flex flex-col rounded-2xl bg-white p-5 sm:p-6 text-left shadow-elevated border border-navy-200/80 transition-all z-10 animate-in zoom-in-95 my-auto',
+          'relative w-full max-h-[90vh] flex flex-col rounded-2xl bg-white p-5 sm:p-6 text-left shadow-elevated border border-navy-200/80 transition-all z-10 animate-in zoom-in-95 my-auto outline-none',
           sizeClasses[size]
         )}
       >

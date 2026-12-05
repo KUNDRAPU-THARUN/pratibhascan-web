@@ -6,6 +6,7 @@ import { BrandMark } from '@/components/brand/BrandMark';
 import { STANDARD_PROTOCOLS } from '@/lib/constants';
 import { HeroPoseVisual } from './landing/HeroPoseVisual';
 import { ProductShowcase } from './landing/ProductShowcase';
+import { RolePortalsSection } from './landing/RolePortalsSection';
 import {
   Activity,
   ArrowRight,
@@ -43,6 +44,8 @@ const PROFILE_SPORTS = [
 
 export function LandingPage() {
   const [selectedProtocolCode, setSelectedProtocolCode] = useState<string | null>(null);
+  const [aiPreviewTab, setAiPreviewTab] = useState<'calibration' | 'telemetry' | 'summary'>('calibration');
+  const [analyticsTab, setAnalyticsTab] = useState<'battery' | 'squat'>('battery');
   const selectedProtocol = STANDARD_PROTOCOLS.find((p) => p.code === selectedProtocolCode);
 
   return (
@@ -91,6 +94,36 @@ export function LandingPage() {
                     Explore the Platform
                   </Button>
                 </a>
+              </div>
+
+              {/* Role-Specific Entry Points */}
+              <div className="pt-2 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+                  Choose your portal to get started
+                </p>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  <Link
+                    to="/register?role=athlete"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#3B82F6]/40 bg-[#1E293B] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#3B82F6] hover:bg-[#3B82F6]/15 transition-colors"
+                  >
+                    I&apos;m an Athlete
+                    <ChevronRight className="h-3.5 w-3.5 text-[#3B82F6]" />
+                  </Link>
+                  <Link
+                    to="/register?role=academy"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/40 bg-[#1E293B] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#FBBF24] hover:bg-[#FBBF24]/15 transition-colors"
+                  >
+                    I&apos;m an Academy
+                    <ChevronRight className="h-3.5 w-3.5 text-[#FBBF24]" />
+                  </Link>
+                  <Link
+                    to="/register?role=institution"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/40 bg-[#1E293B] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#10B981] hover:bg-[#10B981]/15 transition-colors"
+                  >
+                    I&apos;m an Institution
+                    <ChevronRight className="h-3.5 w-3.5 text-[#10B981]" />
+                  </Link>
+                </div>
               </div>
 
               {/* Grounded Capability Summary */}
@@ -187,6 +220,9 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* SECTION 3B — THREE-ROLE WEBSITE EXPERIENCE */}
+      <RolePortalsSection />
+
       {/* SECTION 4 — AI TECHNOLOGY */}
       <section id="ai-technology" className="border-y border-[#334155]/60 bg-[#0F172A]/60">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
@@ -199,7 +235,7 @@ export function LandingPage() {
               </span>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                See Beyond Movement. Understand Performance.
+                AI That Helps You Understand Movement
               </h2>
 
               <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
@@ -253,19 +289,72 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Right Skeleton & State Machine Diagram */}
+            {/* Right Genuine AI Pose Studio Gallery & State Machine */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-5 sm:p-6 space-y-5">
-                <div className="flex items-center justify-between">
+              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-bold text-white">Biomechanical Landmark Pipeline</p>
-                    <p className="text-xs text-[#94A3B8]">Illustrative representation of verified Web Pose Studio logic</p>
+                    <p className="text-sm font-bold text-white">AI Pose Detection Studio</p>
+                    <p className="text-xs text-[#94A3B8]">Genuine Web Pose Studio views (/preview/pose-detection)</p>
                   </div>
-                  <Link to="/dashboard/pose-detection">
+                  <Link to="/preview/pose-detection">
                     <Button size="sm" variant="primary" className="bg-[#3B82F6] hover:bg-[#2563EB] text-white">
-                      Try Studio
+                      Explore Studio
                     </Button>
                   </Link>
+                </div>
+
+                {/* Interactive AI Screenshot Switcher */}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAiPreviewTab('calibration')}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                      aiPreviewTab === 'calibration'
+                        ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                        : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white'
+                    }`}
+                  >
+                    Camera &amp; Calibration
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiPreviewTab('telemetry')}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                      aiPreviewTab === 'telemetry'
+                        ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                        : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white'
+                    }`}
+                  >
+                    Studio Telemetry
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiPreviewTab('summary')}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                      aiPreviewTab === 'summary'
+                        ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                        : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white'
+                    }`}
+                  >
+                    Session Summary
+                  </button>
+                </div>
+
+                <div className="overflow-hidden rounded-xl border border-[#334155] bg-[#020617]">
+                  <img
+                    src={
+                      aiPreviewTab === 'calibration'
+                        ? '/images/screenshots/pose-studio.png'
+                        : aiPreviewTab === 'telemetry'
+                          ? '/images/screenshots/pose-studio-telemetry.png'
+                          : '/images/screenshots/pose-session-summary.png'
+                    }
+                    alt="PratibhaScan AI Pose Detection Studio screenshot"
+                    width={1280}
+                    height={800}
+                    className="w-full h-auto object-cover object-top"
+                  />
                 </div>
 
                 {/* State Machine Flow */}
@@ -285,28 +374,6 @@ export function LandingPage() {
                   <div className="rounded-lg border border-[#10B981]/50 bg-[#10B981]/10 p-2.5">
                     <span className="text-[10px] font-mono text-[#10B981]">PHASE 4</span>
                     <p className="text-xs font-bold text-white mt-0.5">Rep Counted</p>
-                  </div>
-                </div>
-
-                {/* Joint Landmarks List */}
-                <div className="rounded-xl border border-[#334155] bg-[#020617] p-4 space-y-2.5 text-xs">
-                  <div className="flex items-center justify-between text-[#94A3B8]">
-                    <span>Tracked Angles (squatStateMachine.ts)</span>
-                    <span className="text-[#10B981] font-mono">On-Device</span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
-                      <p className="font-semibold text-white">Knee Angle</p>
-                      <p className="text-[11px] text-[#94A3B8]">Hip–Knee–Ankle vector</p>
-                    </div>
-                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
-                      <p className="font-semibold text-white">Hip Angle</p>
-                      <p className="text-[11px] text-[#94A3B8]">Shoulder–Hip–Knee vector</p>
-                    </div>
-                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-2.5">
-                      <p className="font-semibold text-white">Trunk Lean</p>
-                      <p className="text-[11px] text-[#94A3B8]">Vertical torso alignment</p>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -374,14 +441,55 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="inline-block rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
-              Sports &amp; Protocols
+              Sports Arena &amp; Protocols
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Explore Your Sporting Potential.
+              Train. Assess. Improve.
             </h2>
             <p className="text-sm sm:text-base text-[#94A3B8]">
-              We clearly distinguish between AI pose-assessed movements, standardized physical protocols, and sports supported in athlete profiles.
+              Explore Badminton in the Sports Arena alongside 6 standardized physical protocols and 14 profile sports across Athlete and Academy workspaces.
             </p>
+          </div>
+
+          {/* Badminton Sports Arena Showcase */}
+          <div className="rounded-2xl border border-[#FBBF24]/40 bg-[#111827] p-6 sm:p-8 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#334155] pb-4">
+              <div className="space-y-1">
+                <span className="inline-block rounded-full bg-[#FBBF24]/15 border border-[#FBBF24]/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FBBF24]">
+                  Featured Sports Arena · Android &amp; Web Profile
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  Sports Arena: Badminton
+                </h3>
+              </div>
+              <Link to="/register?role=athlete">
+                <Button size="sm" variant="primary" className="bg-[#3B82F6] hover:bg-[#2563EB] text-white">
+                  Select Badminton Profile
+                  <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="rounded-xl border border-[#334155] bg-[#1E293B]/60 p-4 space-y-1.5">
+                <p className="text-xs font-bold text-white">Training Modules &amp; Footwork</p>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                  Organizes court agility drills, 4×10m shuttle run conditioning, and lower-body squat strength tracking.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#334155] bg-[#1E293B]/60 p-4 space-y-1.5">
+                <p className="text-xs font-bold text-white">Coaching &amp; Roster Support</p>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                  Badminton athletes affiliate with verified Academies and Institutions on Web for coach-verified assessment logs.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#334155] bg-[#1E293B]/60 p-4 space-y-1.5">
+                <p className="text-xs font-bold text-white">Assessment Options</p>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                  Pair Badminton profiles with the 6 standardized field protocols and on-device AI Pose Studio squat analysis.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* 1. Implemented AI Assessment & 6 Standardized Protocols */}
@@ -470,10 +578,10 @@ export function LandingPage() {
             Product Experience
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Inside the PratibhaScan Platform
+            Explore the PratibhaScan Experience
           </h2>
           <p className="text-sm sm:text-base text-[#94A3B8]">
-            Explore the core workspaces across our web dashboards and Android ecosystem.
+            Switch between Athlete, Academy, and Institution experiences to inspect real application screens and implemented features without registering first.
           </p>
         </div>
 
@@ -486,53 +594,73 @@ export function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <span className="inline-block rounded-full border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
-                Athlete Progress
+                Performance Analytics
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Every Assessment Tells a Story.
+                See Your Progress Over Time
               </h2>
               <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                Track multi-trial physical test results alongside squat repetition sessions so athletes and coaches can observe changes over time with transparent, structured records.
+                Track multi-trial physical test results alongside squat repetition session summaries so athletes and coaches can review assessment history and exercise-wise progress with transparent, verified records.
               </p>
               <ul className="space-y-2.5 text-sm text-[#94A3B8]">
                 <li className="flex items-center gap-2.5">
                   <Activity className="h-4 w-4 text-[#3B82F6] shrink-0" />
-                  <span>Multi-trial assessment history with best-score tracking</span>
+                  <span>Multi-trial assessment history with best-mark tracking</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <TrendingUp className="h-4 w-4 text-[#10B981] shrink-0" />
-                  <span>Exercise-wise progression and squat repetition logs</span>
+                  <span>Exercise-wise progression, form calibration &amp; repetition logs</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Users className="h-4 w-4 text-[#FBBF24] shrink-0" />
-                  <span>Role-isolated dashboards for Athletes, Academies, and Institutions</span>
+                  <span>Two-person coach verification preventing self-evaluation</span>
                 </li>
               </ul>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-6 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#334155] pb-3">
-                  <span className="text-xs font-bold text-white">Performance Tracking Overview</span>
-                  <span className="text-[10px] text-[#94A3B8] bg-[#1E293B] px-2 py-0.5 rounded border border-[#334155]">
-                    Illustrative View
+              <div className="rounded-2xl border border-[#334155] bg-[#111827] p-4 sm:p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#334155] pb-3">
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAnalyticsTab('battery')}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                        analyticsTab === 'battery'
+                          ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                          : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white'
+                      }`}
+                    >
+                      Assessment Battery
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAnalyticsTab('squat')}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                        analyticsTab === 'squat'
+                          ? 'bg-[#3B82F6] text-white border-[#3B82F6]'
+                          : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white'
+                      }`}
+                    >
+                      Repetition &amp; Session Log
+                    </button>
+                  </div>
+                  <span className="text-[10px] text-[#10B981] bg-[#1E293B] px-2 py-0.5 rounded border border-[#334155]">
+                    Actual App Screen
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#1E293B] border border-[#334155] p-3.5">
-                    <p className="text-[11px] text-[#94A3B8]">Assessment Mode</p>
-                    <p className="text-sm font-bold text-white mt-1">3-Trial Recording</p>
-                  </div>
-                  <div className="rounded-xl bg-[#1E293B] border border-[#334155] p-3.5">
-                    <p className="text-[11px] text-[#94A3B8]">Verification</p>
-                    <p className="text-sm font-bold text-[#10B981] mt-1">Two-Person Review</p>
-                  </div>
-                </div>
-                <div className="rounded-xl bg-[#020617] border border-[#334155] p-4 space-y-2">
-                  <p className="text-xs font-semibold text-white">Printable Athletic Passport</p>
-                  <p className="text-xs text-[#94A3B8]">
-                    Athletes can export a clean summary of their profile, biometrics, and verified test records directly from the Athlete Dashboard.
-                  </p>
+                <div className="overflow-hidden rounded-xl border border-[#334155] bg-[#020617]">
+                  <img
+                    src={
+                      analyticsTab === 'battery'
+                        ? '/images/screenshots/performance-progress.png'
+                        : '/images/screenshots/pose-session-summary.png'
+                    }
+                    alt="PratibhaScan performance analytics and assessment history screenshot"
+                    width={1280}
+                    height={800}
+                    className="w-full h-auto object-cover object-top"
+                  />
                 </div>
               </div>
             </div>
@@ -550,10 +678,10 @@ export function LandingPage() {
               <span>The Vault</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Your Athletic Records, Organised.
+              Your Athletic Records in One Place
             </h2>
             <p className="text-sm text-[#94A3B8] leading-relaxed">
-              Keep your assessment reports, sporting documents, and certificates structured in one place. On Web, athletes can generate and print their standardized Athletic Passport; the Android ecosystem extends this with The Vault document view.
+              Keep your assessment reports, sporting records, and session logs structured in one place. On Web, athletes can generate and print their standardized Athletic Passport and download JSON squat session summaries; the Android ecosystem extends this with The Vault document listing. Document upload is not enabled on Web.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="rounded-xl border border-[#334155] bg-[#1E293B] p-3.5 flex items-start gap-2.5">

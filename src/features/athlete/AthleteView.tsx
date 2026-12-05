@@ -7,6 +7,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { STANDARD_PROTOCOLS } from '@/lib/constants';
 import {
   fetchAthleteDashboardData,
+  respondToAthleteAffiliation,
   type AthleteDashboardData,
 } from './athleteService';
 import { AthleteEditModal } from './AthleteEditModal';
@@ -46,11 +47,28 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
   const [isLoading, setIsLoading] = useState<boolean>(!isPreview);
   const [error, setError] = useState<string | null>(null);
 
-  // Modals
+  // Modals & Affiliation Controls
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [affiliationActionId, setAffiliationActionId] = useState<string | null>(null);
+  const [affiliationNotice, setAffiliationNotice] = useState<string | null>(null);
+
+  const handleAffiliationDecision = async (
+    affiliationId: string,
+    decision: 'active' | 'rejected' | 'revoked'
+  ) => {
+    setAffiliationActionId(affiliationId);
+    setAffiliationNotice(null);
+    const { error: affErr } = await respondToAthleteAffiliation(affiliationId, decision);
+    setAffiliationActionId(null);
+    if (affErr) {
+      setAffiliationNotice(affErr.message);
+    } else {
+      await loadDashboard();
+    }
+  };
 
   const loadDashboard = useCallback(async () => {
     if (isPreview || !user) {
@@ -89,9 +107,9 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
     return (
       <div className="space-y-6">
         {/* Preview Banner */}
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-center justify-between text-amber-900">
-          <div className="flex items-center gap-3">
-            <Info className="h-5 w-5 text-amber-700 shrink-0" />
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-amber-900">
+          <div className="flex items-start sm:items-center gap-3">
+            <Info className="h-5 w-5 text-amber-700 shrink-0 mt-0.5 sm:mt-0" />
             <div>
               <p className="text-sm font-bold">Demonstration Preview Mode</p>
               <p className="text-xs text-amber-700">
@@ -99,8 +117,8 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
               </p>
             </div>
           </div>
-          <Link to="/login">
-            <Button variant="primary" size="sm">
+          <Link to="/login" className="shrink-0">
+            <Button variant="primary" size="sm" className="whitespace-nowrap">
               Sign In to Real Account
             </Button>
           </Link>
@@ -685,6 +703,101 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
               ? `Tracking ${data.assessmentSessions.length} historical evaluation sessions for speed, explosive power, and aerobic capacity.`
               : 'Longitudinal charting activates automatically once two or more standardized evaluation sessions are recorded in the database.'}
           </p>
+        </Card>
+      </section>
+
+      {/* Organisation Access & Membership Controls */}
+      <section id="affiliations" className="pt-2">
+        <Card className="border-navy-200 bg-white p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy-100 pb-3">
+            <div className="flex items-center gap-2">
+              <Building className="h-5 w-5 text-primary-600" />
+              <h3 className="text-base font-bold text-navy-900">
+                Organisation Access &amp; Membership
+              </h3>
+            </div>
+            <Badge variant="outline" className="text-[10px]">
+              Athlete Controlled
+            </Badge>
+          </div>
+
+          {affiliationNotice && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+              {affiliationNotice}
+            </div>
+          )}
+
+          {data.activeAffiliation ? (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-bold text-navy-900">
+                    {data.activeAffiliation.name}
+                  </span>
+                  <Badge variant="success" className="text-[10px] capitalize">
+                    {data.activeAffiliation.type} · Active
+                  </Badge>
+                </div>
+                <p className="text-xs text-navy-600 mt-1">
+                  {data.activeAffiliation.district}, {data.activeAffiliation.state} • Authorised to view your profile and verified assessment records while active.
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={affiliationActionId === data.activeAffiliation.id}
+                onClick={() => handleAffiliationDecision(data.activeAffiliation!.id, 'revoked')}
+                className="text-xs text-rose-700 border-rose-200 hover:bg-rose-50 shrink-0"
+              >
+                Revoke Access
+              </Button>
+            </div>
+          ) : (
+            <p className="text-xs text-navy-500">
+              You are not currently affiliated with an Academy or Institution. Organisations can only view your records when an affiliation is active.
+            </p>
+          )}
+
+          {data.pendingAffiliations.length > 0 && (
+            <div className="space-y-2 pt-1">
+              <p className="text-xs font-bold text-navy-700">Pending Invitations / Requests</p>
+              {data.pendingAffiliations.map((pending) => (
+                <div
+                  key={pending.id}
+                  className="rounded-xl border border-navy-200 bg-navy-50/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="text-xs font-bold text-navy-900">
+                      {pending.name} ({pending.type})
+                    </p>
+                    <p className="text-[11px] text-navy-500">
+                      Pending since {pending.requestedAt.slice(0, 10)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={affiliationActionId === pending.id}
+                      onClick={() => handleAffiliationDecision(pending.id, 'rejected')}
+                      className="text-xs"
+                    >
+                      Decline
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={affiliationActionId === pending.id}
+                      onClick={() => handleAffiliationDecision(pending.id, 'active')}
+                      className="text-xs"
+                    >
+                      Accept
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </Card>
       </section>
 

@@ -18,6 +18,7 @@ export function PublicHeader() {
   const navLinks = [
     { label: 'Home', href: '/#home' },
     { label: 'Platform', href: '/#platform' },
+    { label: 'Roles', href: '/#roles' },
     { label: 'AI Technology', href: '/#ai-technology' },
     { label: 'Sports', href: '/#sports' },
     { label: 'How It Works', href: '/#how-it-works' },

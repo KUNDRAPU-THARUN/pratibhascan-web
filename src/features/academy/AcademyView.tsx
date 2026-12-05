@@ -15,6 +15,8 @@ import {
 import { AcademyEditModal } from './AcademyEditModal';
 import { AffiliationInviteModal } from './AffiliationInviteModal';
 import { AthleteDetailInspectModal } from './AthleteDetailInspectModal';
+import { OrgAssessmentCoordinationCard } from '@/components/dashboard/OrgAssessmentCoordinationCard';
+import { downloadCsvFile } from '@/lib/csvExport';
 import {
   Users,
   Building2,
@@ -911,6 +913,33 @@ export function AcademyView({ isPreview = false }: AcademyViewProps) {
           </p>
         </Card>
       </section>
+
+      {/* Assessment Coordination & CSV Reporting */}
+      <OrgAssessmentCoordinationCard
+        orgLabel="Academy"
+        members={roster.map((ath) => ({
+          id: ath.athleteId,
+          fullName: ath.fullName,
+          primarySport: ath.primarySport,
+          status: ath.status,
+          assessmentCount: ath.assessmentCount,
+        }))}
+        onExportCsv={() =>
+          downloadCsvFile(
+            `pratibhascan-academy-roster-${new Date().toISOString().slice(0, 10)}.csv`,
+            ['Athlete Name', 'Sport', 'Age', 'Status', 'Assessments Completed', '30m Sprint', 'Vertical Jump'],
+            filteredRoster.map((ath) => [
+              ath.fullName,
+              ath.primarySport,
+              ath.age,
+              ath.status,
+              ath.assessmentCount,
+              ath.status === 'active' ? ath.latestSprint30m || '—' : 'Restricted',
+              ath.status === 'active' ? ath.latestVertJump || '—' : 'Restricted',
+            ])
+          )
+        }
+      />
 
       {/* Modals */}
       {isEditModalOpen && (

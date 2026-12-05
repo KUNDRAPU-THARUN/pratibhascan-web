@@ -8,6 +8,7 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthContext';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -37,6 +38,8 @@ import {
 
 export function AssessmentsView() {
   const { user, profile, organization } = useAuth();
+  const location = useLocation();
+  const isPreview = location.pathname.startsWith('/preview');
   const userRole = profile?.role || 'athlete';
   const isEvaluatorRole = userRole === 'academy' || userRole === 'institution';
 
@@ -194,9 +197,12 @@ export function AssessmentsView() {
             <p className="font-semibold text-navy-900">Standardized Protocol Catalog &amp; Scoring Rules</p>
             <p className="leading-relaxed text-navy-600 text-[11px]">
               Under PratibhaScan security rules, athletes cannot evaluate themselves. Standardized assessments must be conducted and verified by authorized coaches and evaluators at accredited academies or schools. Comparative national percentiles require published federation empirical datasets. You can inspect your verified scores in your{' '}
-              <a href="/dashboard/athlete" className="font-bold underline text-primary-700 hover:text-primary-800">
+              <Link
+                to={isPreview ? '/preview/athlete' : '/dashboard/athlete'}
+                className="font-bold underline text-primary-700 hover:text-primary-800"
+              >
                 Athletic Passport
-              </a>.
+              </Link>.
             </p>
           </div>
         </div>

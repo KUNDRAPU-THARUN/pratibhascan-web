@@ -1,13 +1,24 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Wordmark } from '@/components/brand/Wordmark';
+import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { useAuth } from './AuthContext';
 import { loginSchema } from './authSchemas';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { AlertCircle, Eye, EyeOff, Lock, Mail, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ArrowRight,
+  Sparkles,
+  User,
+  Building2,
+  GraduationCap,
+} from 'lucide-react';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -41,7 +52,6 @@ export function LoginPage() {
     setFormError(null);
     setErrors({});
 
-    // Validate with Zod
     const validation = loginSchema.safeParse({ email, password });
     if (!validation.success) {
       const fieldErrors: { email?: string; password?: string } = {};
@@ -70,7 +80,6 @@ export function LoginPage() {
         return;
       }
 
-      // Successful login: navigate to requested route or dashboard root
       navigate(from || '/dashboard', { replace: true });
     } catch {
       setFormError('Network connection failed. Please check your connectivity and try again.');
@@ -79,40 +88,38 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-navy-50/60 px-4 py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex flex-col justify-center items-center bg-[#020617] px-4 py-12 sm:px-6 lg:px-8">
       {/* Brand Header */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8">
-        <Link to="/" className="inline-block hover:opacity-95 transition-opacity">
-          <Wordmark size="lg" />
-        </Link>
-        <p className="mt-2 text-xs font-semibold text-navy-500 uppercase tracking-wider">
-          AI-Powered Sports Talent Assessment & Development
+      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8 flex flex-col items-center">
+        <PratibhaScanLogo size="lg" tone="dark" showTagline={true} />
+        <p className="mt-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+          Athlete · Academy · Institution Portal
         </p>
       </div>
 
       {/* Main Login Card */}
-      <Card className="w-full max-w-md shadow-card border-navy-200/90 bg-white">
-        <CardHeader className="space-y-1 pb-4">
-          <CardTitle className="text-2xl font-bold text-navy-900 tracking-tight">
+      <Card className="w-full max-w-md border-[#334155] bg-[#111827] shadow-2xl">
+        <CardHeader className="space-y-1 pb-4 border-b border-[#334155]/70">
+          <CardTitle className="text-2xl font-bold text-white tracking-tight">
             Sign In to PratibhaScan
           </CardTitle>
-          <CardDescription className="text-sm text-navy-600">
-            Enter your credentials to access your Athlete, Academy, or Institution portal
+          <CardDescription className="text-sm text-[#94A3B8]">
+            Enter your credentials to access your role-verified portal
           </CardDescription>
         </CardHeader>
 
         <form onSubmit={handleSubmit} noValidate>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 pt-5">
             {!isSupabaseConfigured() && (
               <div
-                className="rounded-lg bg-teal-50 border border-teal-200 p-3 flex items-start gap-2.5 text-teal-950 text-xs"
+                className="rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 p-3 flex items-start gap-2.5 text-xs"
                 role="alert"
               >
-                <Sparkles className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+                <Sparkles className="h-4 w-4 text-[#10B981] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-semibold text-teal-950">Instant Demo Mode Active</p>
-                  <p className="text-[11px] text-teal-800 leading-relaxed">
-                    You can sign in instantly using the 1-click buttons below or enter your credentials to explore the platform. To connect a live remote database, add <code className="font-mono text-teal-950 font-bold bg-teal-100 px-1 py-0.5 rounded">VITE_SUPABASE_URL</code> and <code className="font-mono text-teal-950 font-bold bg-teal-100 px-1 py-0.5 rounded">VITE_SUPABASE_ANON_KEY</code> to your Vercel Project Settings.
+                  <p className="font-semibold text-white">Instant Demo Mode Active</p>
+                  <p className="text-[11px] text-[#94A3B8] leading-relaxed">
+                    Sign in using the 1-click portal buttons below or enter your credentials to explore the platform.
                   </p>
                 </div>
               </div>
@@ -120,60 +127,54 @@ export function LoginPage() {
 
             {formError && (
               <div
-                className="rounded-lg bg-rose-50 border border-rose-200 p-3 flex items-start gap-3 text-rose-800 text-xs animate-in fade-in"
+                className="rounded-xl bg-rose-500/10 border border-rose-500/40 p-3 flex items-start gap-3 text-rose-300 text-xs"
                 role="alert"
                 aria-live="polite"
               >
-                <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
                 <div className="flex-1 font-medium">{formError}</div>
               </div>
             )}
 
-            <div className="space-y-1">
-              <div className="relative">
-                <Input
-                  id="login-email"
-                  type="email"
-                  label="Email Address"
-                  placeholder="name@example.com"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  error={errors.email}
-                  disabled={isSubmitting}
-                  className="pl-9"
-                  required
-                />
-                <Mail className="absolute left-3 top-8.5 h-4 w-4 text-navy-400 pointer-events-none" />
-              </div>
-            </div>
+            <Input
+              id="login-email"
+              type="email"
+              tone="dark"
+              label="Email Address"
+              placeholder="name@example.com"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={errors.email}
+              disabled={isSubmitting}
+              leftIcon={<Mail className="h-4 w-4" />}
+              required
+            />
 
-            <div className="space-y-1">
-              <div className="relative">
-                <Input
-                  id="login-password"
-                  type={showPassword ? 'text' : 'password'}
-                  label="Password"
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  error={errors.password}
-                  disabled={isSubmitting}
-                  className="pl-9 pr-10"
-                  required
-                />
-                <Lock className="absolute left-3 top-8.5 h-4 w-4 text-navy-400 pointer-events-none" />
+            <Input
+              id="login-password"
+              type={showPassword ? 'text' : 'password'}
+              tone="dark"
+              label="Password"
+              placeholder="••••••••"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={errors.password}
+              disabled={isSubmitting}
+              leftIcon={<Lock className="h-4 w-4" />}
+              rightElement={
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-8.5 text-navy-400 hover:text-navy-700 transition-colors cursor-pointer"
+                  className="text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
-              </div>
-            </div>
+              }
+              required
+            />
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center">
@@ -182,16 +183,16 @@ export function LoginPage() {
                   name="remember-me"
                   type="checkbox"
                   defaultChecked
-                  className="h-4 w-4 rounded border-navy-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
+                  className="h-4 w-4 rounded border-[#334155] bg-[#0F172A] text-[#3B82F6] focus:ring-[#3B82F6] cursor-pointer"
                 />
-                <label htmlFor="remember-me" className="ml-2 block text-xs text-navy-600 cursor-pointer">
+                <label htmlFor="remember-me" className="ml-2 block text-xs text-[#94A3B8] cursor-pointer">
                   Remember session
                 </label>
               </div>
 
               <Link
                 to="/forgot-password"
-                className="text-xs font-semibold text-primary-600 hover:text-primary-700 hover:underline"
+                className="text-xs font-semibold text-[#3B82F6] hover:text-[#60A5FA] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -203,7 +204,7 @@ export function LoginPage() {
               type="submit"
               variant="primary"
               size="lg"
-              className="w-full font-semibold shadow-sm"
+              className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-sm"
               isLoading={isSubmitting}
               disabled={isSubmitting}
             >
@@ -212,56 +213,56 @@ export function LoginPage() {
             </Button>
 
             {/* Quick Demo Sign-In */}
-            <div className="w-full pt-2 border-t border-navy-100 space-y-2">
+            <div className="w-full pt-3 border-t border-[#334155] space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-navy-500 uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-primary-600" />
+                <span className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FBBF24]" />
                   Instant Demo Sign-In
                 </span>
-                <span className="text-[10px] text-navy-400">1-Click Portal Access</span>
+                <span className="text-[10px] text-[#64748B]">1-Click Portal Access</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('athlete')}
                   disabled={isSubmitting}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-navy-200 bg-navy-50/70 hover:bg-primary-50 hover:border-primary-300 transition-all text-center cursor-pointer group disabled:opacity-50"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#334155] bg-[#1E293B]/60 hover:bg-[#3B82F6]/15 hover:border-[#3B82F6] transition-all text-center cursor-pointer disabled:opacity-50"
                   title="Sign in as Demo Athlete (Arjun Verma)"
                 >
-                  <span className="text-base mb-0.5">🏃</span>
-                  <span className="text-xs font-bold text-navy-900 group-hover:text-primary-700">Athlete</span>
-                  <span className="text-[10px] text-navy-500">Arjun Verma</span>
+                  <User className="h-4 w-4 text-[#3B82F6] mb-1" />
+                  <span className="text-xs font-bold text-white">Athlete</span>
+                  <span className="text-[10px] text-[#94A3B8]">Arjun Verma</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('academy')}
                   disabled={isSubmitting}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-navy-200 bg-navy-50/70 hover:bg-primary-50 hover:border-primary-300 transition-all text-center cursor-pointer group disabled:opacity-50"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#334155] bg-[#1E293B]/60 hover:bg-[#FBBF24]/15 hover:border-[#FBBF24] transition-all text-center cursor-pointer disabled:opacity-50"
                   title="Sign in as Demo Academy Director (Coach Vikram)"
                 >
-                  <span className="text-base mb-0.5">🏢</span>
-                  <span className="text-xs font-bold text-navy-900 group-hover:text-primary-700">Academy</span>
-                  <span className="text-[10px] text-navy-500">Coach Vikram</span>
+                  <Building2 className="h-4 w-4 text-[#FBBF24] mb-1" />
+                  <span className="text-xs font-bold text-white">Academy</span>
+                  <span className="text-[10px] text-[#94A3B8]">Coach Vikram</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('institution')}
                   disabled={isSubmitting}
-                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-navy-200 bg-navy-50/70 hover:bg-primary-50 hover:border-primary-300 transition-all text-center cursor-pointer group disabled:opacity-50"
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl border border-[#334155] bg-[#1E293B]/60 hover:bg-[#10B981]/15 hover:border-[#10B981] transition-all text-center cursor-pointer disabled:opacity-50"
                   title="Sign in as Demo Institution Officer (Officer Rahul)"
                 >
-                  <span className="text-base mb-0.5">🏛️</span>
-                  <span className="text-xs font-bold text-navy-900 group-hover:text-primary-700">Institution</span>
-                  <span className="text-[10px] text-navy-500">Officer Rahul</span>
+                  <GraduationCap className="h-4 w-4 text-[#10B981] mb-1" />
+                  <span className="text-xs font-bold text-white">Institution</span>
+                  <span className="text-[10px] text-[#94A3B8]">Officer Rahul</span>
                 </button>
               </div>
             </div>
 
-            <div className="text-center text-xs text-navy-600 pt-2 border-t border-navy-100 w-full">
-              Don't have an account yet?{' '}
+            <div className="text-center text-xs text-[#94A3B8] pt-3 border-t border-[#334155] w-full">
+              Don&apos;t have an account yet?{' '}
               <Link
                 to="/register"
-                className="font-semibold text-primary-600 hover:text-primary-700 hover:underline"
+                className="font-semibold text-[#3B82F6] hover:text-[#60A5FA] hover:underline"
               >
                 Register for PratibhaScan
               </Link>
@@ -271,8 +272,8 @@ export function LoginPage() {
       </Card>
 
       {/* Attribution */}
-      <p className="mt-8 text-center text-xs text-navy-500">
-        PratibhaScan — Discover Potential. Measure Progress.
+      <p className="mt-8 text-center text-xs text-[#64748B]">
+        PratibhaScan — AI-Powered Talent Assessment
       </p>
     </div>
   );

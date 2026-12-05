@@ -11,6 +11,18 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'supabase-vendor': ['@supabase/supabase-js'],
+          'mediapipe-vendor': ['@mediapipe/tasks-vision'],
+          'ui-icons': ['lucide-react'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     open: false,

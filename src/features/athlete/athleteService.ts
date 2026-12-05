@@ -480,3 +480,31 @@ export async function updateAthleteProfile(
     return { error: err as Error };
   }
 }
+
+/**
+ * Allows an athlete to accept/decline pending invitations or revoke an active organisation affiliation.
+ * Enforced by Supabase RLS (`affiliations_update_approver`: athlete_id = auth.uid()).
+ */
+export async function respondToAthleteAffiliation(
+  affiliationId: string,
+  status: 'active' | 'rejected' | 'revoked'
+): Promise<{ error: Error | null }> {
+  try {
+    if (!supabase || !isSupabaseConfigured()) {
+      return { error: new Error('Affiliation updates require a live Supabase connection.') };
+    }
+
+    const { error } = await supabase
+      .from('athlete_affiliations')
+      .update({ status })
+      .eq('id', affiliationId);
+
+    if (error) {
+      return { error: new Error(error.message) };
+    }
+
+    return { error: null };
+  } catch (err) {
+    return { error: err as Error };
+  }
+}

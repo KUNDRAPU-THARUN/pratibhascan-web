@@ -2,310 +2,452 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import {
-  LayoutDashboard,
-  Trophy,
-  Camera,
-  TrendingUp,
-  FolderLock,
   ArrowRight,
-  CheckCircle2,
+  Building2,
+  ChevronDown,
   FileText,
-  Activity,
+  FolderLock,
+  GraduationCap,
+  Info,
+  Trophy,
+  User,
 } from 'lucide-react';
 
-type ShowcaseTabId = 'dashboard' | 'arena' | 'pose' | 'progress' | 'vault';
+type ExperienceCategoryId = 'athlete' | 'academy' | 'institution';
+type AthleteSubViewId = 'dashboard' | 'assessment' | 'arena' | 'pose' | 'progress' | 'vault';
 
-interface ShowcaseTab {
-  id: ShowcaseTabId;
+interface ExpandableFeature {
+  title: string;
+  summary: string;
+  details: string;
+}
+
+interface AthleteSubView {
+  id: AthleteSubViewId;
   label: string;
   badge: string;
   title: string;
   description: string;
-  route?: string;
-  routeLabel?: string;
-  availabilityNote: string;
+  screenshotSrc?: string;
+  screenshotAlt?: string;
+  unavailableNote?: string;
 }
 
-const SHOWCASE_TABS: ShowcaseTab[] = [
+const ATHLETE_SUBVIEWS: AthleteSubView[] = [
   {
     id: 'dashboard',
     label: 'Athlete Dashboard',
     badge: 'Live Web & Android',
-    title: 'Centralized Athlete Hub & Daily Readiness',
+    title: 'Athletic Passport & Daily Assessment Hub',
     description:
-      'Athletes view their sport profile, physical biometrics, recent assessment history, and quick access to AI movement analysis in one clean workspace.',
-    route: '/dashboard/athlete',
-    routeLabel: 'Open Athlete Dashboard',
-    availabilityNote: 'Implemented in Web (/dashboard/athlete) and Android App.',
+      'View your biometric profile (standing height, body mass, wingspan & ape index), primary sport, DPDP Act 2023 minor safeguard status, and coach-verified assessment logs.',
+    screenshotSrc: '/images/screenshots/athlete-dashboard.png',
+    screenshotAlt: 'Authenticated PratibhaScan Athlete Dashboard showing Athletic Passport, biometrics, and verified assessment log',
+  },
+  {
+    id: 'assessment',
+    label: 'Daily Assessment',
+    badge: 'Live Web Portal',
+    title: '6 Standardized Physical Protocols',
+    description:
+      'Access the standardized evaluation battery (30m Acceleration Sprint, Vertical Jump, 20m Beep Test, Sit-and-Reach, Illinois Agility, Anthropometry) with multi-trial scoring rules.',
+    screenshotSrc: '/images/screenshots/performance-progress.png',
+    screenshotAlt: 'PratibhaScan Standardized Assessment Suite displaying all 6 physical evaluation protocols',
   },
   {
     id: 'arena',
-    label: 'Sports Arena: Badminton',
+    label: 'Sports Arena',
     badge: 'Android Ecosystem Preview',
-    title: 'Sport-Specific Arenas & Skill Modules',
+    title: 'Sports Arena: Badminton & Skill Modules',
     description:
-      'Sport-focused training environments organize drills, footwork modules, and skill progressions. On Web, Badminton is supported across athlete and academy profiles.',
-    route: '/register',
-    routeLabel: 'Select Your Sport',
-    availabilityNote: 'Demonstrated in Android Sports Arena; profile & roster support active on Web.',
+      'Sport-specific training environments organize drills and conditioning progressions, anchored by Badminton in the Android app and 14 sport selections on Web.',
+    unavailableNote:
+      'Android Sports Arena screenshot is not bundled in this Web repository. Badminton is active across Web Athlete & Academy profile selections.',
   },
   {
     id: 'pose',
-    label: 'Live AI Pose Analysis',
+    label: 'AI Pose Analysis',
     badge: 'Live Web & Android',
-    title: 'Real-Time 33-Landmark Movement Tracking',
+    title: 'On-Device 33-Landmark Pose Studio',
     description:
-      'Browser-based MediaPipe Pose Landmarker tracks body keypoints locally on-device, calculating knee/hip angles, trunk lean, calibration status, and squat repetitions.',
-    route: '/dashboard/pose-detection',
-    routeLabel: 'Launch AI Pose Studio',
-    availabilityNote: 'Implemented in Web (/dashboard/pose-detection) with local camera processing.',
+      'Browser-based MediaPipe Pose Landmarker checks body visibility, framing distance, and pose stability locally on-device—counting bodyweight squat repetitions without uploading video.',
+    screenshotSrc: '/images/screenshots/pose-studio.png',
+    screenshotAlt: 'PratibhaScan AI Pose Detection & Squat Counter studio showing camera framing and calibration',
   },
   {
     id: 'progress',
     label: 'Performance Progress',
-    badge: 'Live Web & Android',
-    title: 'Multi-Trial Records & Exercise Progression',
+    badge: 'Live Web Portal',
+    title: 'Session Analytics & Multi-Trial History',
     description:
-      'Compare multi-trial physical test results across speed, jump, agility, flexibility, endurance, and squat sessions with clear verification status.',
-    route: '/dashboard/assessments',
-    routeLabel: 'Explore Assessment Battery',
-    availabilityNote: 'Implemented in Web (/dashboard/assessments) and Athlete Dashboard.',
+      'Review completed squat session summaries, JSON telemetry exports, and multi-trial personal best marks across standardized coach-verified assessments.',
+    screenshotSrc: '/images/screenshots/pose-session-summary.png',
+    screenshotAlt: 'PratibhaScan Squat Session Summary & Analytics modal showing repetition metrics and JSON export',
   },
   {
     id: 'vault',
     label: 'The Vault',
     badge: 'Android Ecosystem Preview',
-    title: 'Organized Athlete Documents & Reports',
+    title: 'Your Athletic Records in One Place',
     description:
-      'A dedicated space for athletes to keep assessment reports, participation certificates, and sporting documents organized alongside their printable Athletic Passport.',
-    route: '/preview/athlete',
-    routeLabel: 'Preview Athletic Passport',
-    availabilityNote: 'Vault document view featured in Android; printable Athletic Passport active on Web.',
+      'Keep assessment reports and sporting documents organized. Web provides Printable Athletic Passport & JSON session exports; Android extends this with The Vault document view.',
+    unavailableNote:
+      'Android Vault document view screenshot is not bundled in this Web repository. Printable Athletic Passport export is active in the Web Athlete Dashboard.',
   },
 ];
 
+const EXPERIENCE_CONFIG: Record<
+  ExperienceCategoryId,
+  {
+    id: ExperienceCategoryId;
+    label: string;
+    icon: typeof User;
+    badge: string;
+    title: string;
+    description: string;
+    ctaLabel: string;
+    ctaRoute: string;
+    registerRoute: string;
+    screenshotSrc: string;
+    screenshotAlt: string;
+    routeLabel: string;
+    features: ExpandableFeature[];
+  }
+> = {
+  athlete: {
+    id: 'athlete',
+    label: 'Athlete Experience',
+    icon: User,
+    badge: 'For Athletes · /dashboard/athlete',
+    title: 'Personal Biometrics, AI Pose Studio & Verified Progress',
+    description:
+      'Explore how athletes manage their Athletic Passport, run on-device AI movement analysis, review standardized multi-trial assessments, and export their records.',
+    ctaLabel: 'Explore Athlete Experience',
+    ctaRoute: '/preview/athlete',
+    registerRoute: '/register?role=athlete',
+    screenshotSrc: '/images/screenshots/athlete-dashboard.png',
+    screenshotAlt: 'Authenticated Athlete Dashboard',
+    routeLabel: '/dashboard/athlete',
+    features: [
+      {
+        title: 'Biometric Profile & Printable Athletic Passport',
+        summary: 'Height, body mass, wingspan, sport discipline, and exportable passport',
+        details:
+          'Athletes edit their profile via AthleteEditModal, export a printable summary via AthletePassportExportModal, and share their profile link with DPDP Act 2023 minor safeguards.',
+      },
+      {
+        title: 'On-Device AI Pose Studio & Squat Counter',
+        summary: '33-landmark MediaPipe tracking with zero video upload',
+        details:
+          'Processes camera frames locally in the browser to evaluate body visibility, framing distance, pose stability, knee/hip/trunk angles, and bodyweight squat repetitions.',
+      },
+      {
+        title: 'Coach-Verified Multi-Trial Assessment History',
+        summary: '30m Sprint, Vertical Jump, 20m Beep Test & 3 more protocols',
+        details:
+          'Standardized assessments are recorded across multiple trials by authorized evaluators (two-person review prevents self-verification) and displayed with best-mark tracking.',
+      },
+    ],
+  },
+  academy: {
+    id: 'academy',
+    label: 'Academy Experience',
+    icon: Building2,
+    badge: 'For Academies · /dashboard/academy',
+    title: 'Cohort Roster Management & Affiliation Review',
+    description:
+      'Inspect how sports academies manage their verified center profile, review inbound athlete affiliation requests, filter rosters by sport or status, and inspect benchmarks.',
+    ctaLabel: 'Explore Academy Experience',
+    ctaRoute: '/preview/academy',
+    registerRoute: '/register?role=academy',
+    screenshotSrc: '/images/screenshots/academy-dashboard.png',
+    screenshotAlt: 'Authenticated PratibhaScan Academy Dashboard showing Apex Sports Academy roster and affiliation requests',
+    routeLabel: '/dashboard/academy',
+    features: [
+      {
+        title: 'Cohort Athlete Roster & Multi-Filter Search',
+        summary: 'Filter by name, sport discipline, ID, or Active/Pending status',
+        details:
+          'Academy directors search their affiliated athletes in real time and switch between All, Active, and Pending rosters with sport-level filtering.',
+      },
+      {
+        title: 'One-Click Affiliation Approvals & Invites',
+        summary: 'Approve or reject inbound requests and send academy invitations',
+        details:
+          'Inbound athlete applications appear with Approve/Reject actions (approveAffiliation / rejectAffiliation), alongside AffiliationInviteModal for outbound invites.',
+      },
+      {
+        title: 'Athlete Benchmark Inspection & DPDP Safeguard',
+        summary: 'Inspect 30m Sprint & Vertical Jump marks with minor consent notices',
+        details:
+          'Open AthleteDetailInspectModal to review individual athlete records, while statutory DPDP Act 2023 notices remind staff of guardian consent requirements for minors.',
+      },
+    ],
+  },
+  institution: {
+    id: 'institution',
+    label: 'Institution Experience',
+    icon: GraduationCap,
+    badge: 'For Institutions · /dashboard/institution',
+    title: 'Student-Athlete Enrollment & Sport Discipline Tracking',
+    description:
+      'See how schools, universities, and state/district sports boards track enrolled student-athletes across sports disciplines, review affiliations, and inspect benchmarks.',
+    ctaLabel: 'Explore Institution Experience',
+    ctaRoute: '/preview/institution',
+    registerRoute: '/register?role=institution',
+    screenshotSrc: '/images/screenshots/institution-dashboard.png',
+    screenshotAlt: 'Authenticated PratibhaScan Institution Dashboard showing sport disciplines and student-athlete roster',
+    routeLabel: '/dashboard/institution',
+    features: [
+      {
+        title: 'Accredited Institution Profile & Sport Breakdown',
+        summary: 'Aggregate counts across Athletics, Football, Badminton, Swimming & more',
+        details:
+          'Supports Schools, Universities, State/District Sports Boards, and Federations with live distribution cards showing enrolled students per sport discipline.',
+      },
+      {
+        title: 'Student Enrollment & Affiliation Governance',
+        summary: 'Enroll students via StudentEnrollModal and review inbound requests',
+        details:
+          'Institutions can enroll student-athletes directly or approve/reject inbound student affiliation applications with Row Level Security isolation.',
+      },
+      {
+        title: 'Student Roster Search & Benchmark Inspection',
+        summary: 'Filter student-athletes and inspect verified assessment marks',
+        details:
+          'Search by student name, sport, or ID, filter by Active/Pending status, and open StudentDetailInspectModal for individual benchmark inspection.',
+      },
+    ],
+  },
+};
+
 export function ProductShowcase() {
-  const [activeTab, setActiveTab] = useState<ShowcaseTabId>('dashboard');
-  const current = SHOWCASE_TABS.find((t) => t.id === activeTab) || SHOWCASE_TABS[0];
+  const [activeCategory, setActiveCategory] = useState<ExperienceCategoryId>('athlete');
+  const [activeAthleteView, setActiveAthleteView] = useState<AthleteSubViewId>('dashboard');
+  const [expandedFeatureIndex, setExpandedFeatureIndex] = useState<number | null>(0);
+
+  const currentExp = EXPERIENCE_CONFIG[activeCategory];
+  const currentAthleteSub =
+    ATHLETE_SUBVIEWS.find((v) => v.id === activeAthleteView) || ATHLETE_SUBVIEWS[0];
+
+  const handleCategoryChange = (id: ExperienceCategoryId) => {
+    setActiveCategory(id);
+    setExpandedFeatureIndex(0);
+  };
 
   return (
     <div className="space-y-6">
-      {/* Accessible Tab Bar */}
+      {/* Role-Based Showcase Tabs */}
       <div
         role="tablist"
-        aria-label="PratibhaScan Platform Experiences"
-        className="flex flex-wrap gap-2 justify-center"
+        aria-label="PratibhaScan Experience Categories"
+        className="flex flex-wrap gap-2.5 justify-center"
       >
-        {SHOWCASE_TABS.map((tab) => {
-          const isActive = tab.id === activeTab;
+        {(Object.keys(EXPERIENCE_CONFIG) as ExperienceCategoryId[]).map((catId) => {
+          const item = EXPERIENCE_CONFIG[catId];
+          const Icon = item.icon;
+          const isActive = catId === activeCategory;
           return (
             <button
-              key={tab.id}
+              key={catId}
               role="tab"
               aria-selected={isActive}
-              aria-controls={`showcase-panel-${tab.id}`}
-              id={`showcase-tab-${tab.id}`}
+              aria-controls={`showcase-panel-${catId}`}
+              id={`showcase-tab-${catId}`}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+              onClick={() => handleCategoryChange(catId)}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                 isActive
                   ? 'bg-[#3B82F6] text-white border-[#3B82F6] shadow-sm'
                   : 'bg-[#1E293B] text-[#94A3B8] border-[#334155] hover:text-white hover:border-[#475569]'
               }`}
             >
-              {tab.label}
+              <Icon className="h-4 w-4" />
+              {item.label}
             </button>
           );
         })}
       </div>
 
-      {/* Active Showcase Panel */}
+      {/* Active Experience Panel */}
       <div
         role="tabpanel"
-        id={`showcase-panel-${current.id}`}
-        aria-labelledby={`showcase-tab-${current.id}`}
-        className="rounded-2xl border border-[#334155] bg-[#111827] p-6 sm:p-8 shadow-xl"
+        id={`showcase-panel-${currentExp.id}`}
+        aria-labelledby={`showcase-tab-${currentExp.id}`}
+        className="rounded-2xl border border-[#334155] bg-[#111827] p-5 sm:p-8 shadow-xl space-y-6"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Description */}
+        {/* Athlete Sub-Gallery Switcher */}
+        {activeCategory === 'athlete' && (
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#334155] pb-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mr-1">
+              Athlete Modules:
+            </span>
+            {ATHLETE_SUBVIEWS.map((sub) => {
+              const isSubActive = sub.id === activeAthleteView;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => setActiveAthleteView(sub.id)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer border ${
+                    isSubActive
+                      ? 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/40'
+                      : 'bg-[#1E293B]/70 text-[#94A3B8] border-[#334155] hover:text-white'
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Copy & Expandable Feature Details */}
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#334155] bg-[#1E293B] px-3 py-1 text-[11px] font-semibold text-[#FBBF24]">
-              <span>{current.badge}</span>
+              <span>
+                {activeCategory === 'athlete' ? currentAthleteSub.badge : currentExp.badge}
+              </span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              {current.title}
+              {activeCategory === 'athlete' ? currentAthleteSub.title : currentExp.title}
             </h3>
 
             <p className="text-sm text-[#94A3B8] leading-relaxed">
-              {current.description}
+              {activeCategory === 'athlete'
+                ? currentAthleteSub.description
+                : currentExp.description}
             </p>
 
-            <p className="text-xs text-[#94A3B8] border-l-2 border-[#3B82F6] pl-3 py-0.5">
-              {current.availabilityNote}
-            </p>
-
-            {current.route && (
-              <div className="pt-2">
-                <Link to={current.route}>
-                  <Button
-                    variant="primary"
-                    size="md"
-                    className="bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold"
+            {/* Expandable Implemented Feature Details */}
+            <div className="space-y-2 pt-1">
+              {currentExp.features.map((feat, idx) => {
+                const isExpanded = expandedFeatureIndex === idx;
+                return (
+                  <div
+                    key={feat.title}
+                    className="rounded-xl border border-[#334155] bg-[#1E293B]/50 overflow-hidden"
                   >
-                    {current.routeLabel}
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-            )}
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedFeatureIndex(isExpanded ? null : idx)}
+                      className="w-full flex items-center justify-between gap-3 p-3.5 text-left hover:bg-[#1E293B] transition-colors cursor-pointer"
+                    >
+                      <div>
+                        <p className="text-xs sm:text-sm font-bold text-white">{feat.title}</p>
+                        <p className="text-[11px] text-[#94A3B8] mt-0.5">{feat.summary}</p>
+                      </div>
+                      <ChevronDown
+                        className={`h-4 w-4 text-[#94A3B8] shrink-0 transition-transform ${
+                          isExpanded ? 'rotate-180 text-[#3B82F6]' : ''
+                        }`}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <div className="px-3.5 pb-3.5 pt-0 text-xs text-[#94A3B8] leading-relaxed border-t border-[#334155]/60">
+                        <p className="pt-2.5">{feat.details}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <Link to={currentExp.ctaRoute} className="w-full sm:w-auto">
+                <Button
+                  variant="primary"
+                  size="md"
+                  className="w-full sm:w-auto bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold"
+                >
+                  {currentExp.ctaLabel}
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </Link>
+              <Link to={currentExp.registerRoute} className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  size="md"
+                  className="w-full sm:w-auto border-[#334155] bg-[#1E293B] text-white hover:bg-[#334155]"
+                >
+                  Create Account
+                </Button>
+              </Link>
+            </div>
           </div>
 
-          {/* Right Illustrative App Screen */}
+          {/* Right Genuine Application Screenshot Gallery */}
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-[#334155] bg-[#020617] p-4 sm:p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#1E293B] pb-3">
-                <span className="text-xs font-semibold text-white">{current.label}</span>
-                <span className="rounded bg-[#1E293B] px-2 py-0.5 text-[10px] font-medium text-[#94A3B8] border border-[#334155]">
-                  Illustrative Demonstration
+            <div className="rounded-xl border border-[#334155] bg-[#020617] p-3 sm:p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#1E293B] pb-2.5">
+                <span className="text-xs font-semibold text-white">
+                  {activeCategory === 'athlete' ? currentAthleteSub.label : currentExp.label}
+                </span>
+                <span className="rounded bg-[#1E293B] px-2 py-0.5 text-[10px] font-medium text-[#10B981] border border-[#334155]">
+                  {activeCategory === 'athlete' && currentAthleteSub.unavailableNote
+                    ? 'Android Ecosystem Feature'
+                    : `Genuine App Screenshot · ${currentExp.routeLabel}`}
                 </span>
               </div>
 
-              {activeTab === 'dashboard' && (
-                <div className="space-y-3">
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-3">
-                      <LayoutDashboard className="h-4 w-4 text-[#3B82F6] mb-1.5" />
-                      <p className="text-[10px] text-[#94A3B8]">Today&apos;s Focus</p>
-                      <p className="text-xs font-bold text-white mt-0.5">Assessment Ready</p>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-3">
-                      <Trophy className="h-4 w-4 text-[#FBBF24] mb-1.5" />
-                      <p className="text-[10px] text-[#94A3B8]">Primary Sport</p>
-                      <p className="text-xs font-bold text-white mt-0.5">Sport Profile</p>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-3">
-                      <CheckCircle2 className="h-4 w-4 text-[#10B981] mb-1.5" />
-                      <p className="text-[10px] text-[#94A3B8]">Verification</p>
-                      <p className="text-xs font-bold text-white mt-0.5">Coach Sign-Off</p>
-                    </div>
+              {activeCategory === 'athlete' ? (
+                currentAthleteSub.screenshotSrc ? (
+                  <div className="overflow-hidden rounded-lg border border-[#334155]/80 bg-[#0F172A]">
+                    <img
+                      src={currentAthleteSub.screenshotSrc}
+                      alt={currentAthleteSub.screenshotAlt || currentAthleteSub.label}
+                      width={1280}
+                      height={800}
+                      className="w-full h-auto object-cover object-top"
+                    />
                   </div>
-                  <div className="rounded-lg bg-[#111827] border border-[#334155] p-3.5 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-semibold text-white">Athletic Passport &amp; Biometrics</p>
-                      <p className="text-[11px] text-[#94A3B8]">Height, weight, sport discipline, and verified test history</p>
+                ) : (
+                  <div className="space-y-3 py-4">
+                    <div className="rounded-lg bg-[#1E293B]/70 border border-[#334155] p-4 flex items-start gap-3">
+                      {currentAthleteSub.id === 'arena' ? (
+                        <Trophy className="h-5 w-5 text-[#FBBF24] shrink-0 mt-0.5" />
+                      ) : (
+                        <FolderLock className="h-5 w-5 text-[#FBBF24] shrink-0 mt-0.5" />
+                      )}
+                      <div className="space-y-1">
+                        <p className="text-xs font-bold text-white">
+                          {currentAthleteSub.id === 'arena'
+                            ? 'Badminton Sports Arena (Android)'
+                            : 'The Vault Document View (Android)'}
+                        </p>
+                        <p className="text-xs text-[#94A3B8] leading-relaxed">
+                          {currentAthleteSub.unavailableNote}
+                        </p>
+                      </div>
                     </div>
-                    <span className="rounded-md bg-[#3B82F6]/20 text-[#3B82F6] px-2.5 py-1 text-[10px] font-bold">
-                      PDF Ready
-                    </span>
-                  </div>
-                </div>
-              )}
 
-              {activeTab === 'arena' && (
-                <div className="space-y-3">
-                  <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-4 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FBBF24]">
-                        Badminton Arena
+                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-3.5 flex items-start gap-2.5 text-xs text-[#94A3B8]">
+                      {currentAthleteSub.id === 'vault' ? (
+                        <FileText className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+                      ) : (
+                        <Info className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
+                      )}
+                      <span>
+                        {currentAthleteSub.id === 'arena'
+                          ? 'On Web, Badminton is supported in Athlete and Academy profile selections alongside 13 other sports.'
+                          : 'On Web, athletes can export their Printable Athletic Passport and JSON squat session logs.'}
                       </span>
-                      <p className="text-sm font-bold text-white mt-0.5">Skill &amp; Conditioning Modules</p>
-                    </div>
-                    <Trophy className="h-6 w-6 text-[#FBBF24]" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-3">
-                      <p className="text-xs font-semibold text-white">Court Agility &amp; Footwork</p>
-                      <p className="text-[11px] text-[#94A3B8] mt-1">4x10m Shuttle Run &amp; lower-body conditioning</p>
-                    </div>
-                    <div className="rounded-lg bg-[#111827] border border-[#334155] p-3">
-                      <p className="text-xs font-semibold text-white">Lower-Body Squat Strength</p>
-                      <p className="text-[11px] text-[#94A3B8] mt-1">Supported in AI Pose Detection Studio</p>
                     </div>
                   </div>
-                </div>
-              )}
-
-              {activeTab === 'pose' && (
-                <div className="space-y-3">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-2.5">
-                      <Camera className="h-4 w-4 text-[#3B82F6] mb-1" />
-                      <p className="text-[10px] text-[#94A3B8]">Landmarks</p>
-                      <p className="text-xs font-bold text-white">33 Keypoints</p>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-2.5">
-                      <Activity className="h-4 w-4 text-[#10B981] mb-1" />
-                      <p className="text-[10px] text-[#94A3B8]">Exercise</p>
-                      <p className="text-xs font-bold text-white">Squat Counter</p>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-2.5">
-                      <p className="text-[10px] text-[#94A3B8]">Joint Angles</p>
-                      <p className="text-xs font-bold text-[#FBBF24] mt-1">Knee &amp; Hip</p>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-2.5">
-                      <p className="text-[10px] text-[#94A3B8]">Privacy</p>
-                      <p className="text-xs font-bold text-[#10B981] mt-1">100% Local</p>
-                    </div>
-                  </div>
-                  <div className="rounded-lg bg-[#111827] border border-[#334155] p-3 text-xs text-[#94A3B8]">
-                    Real-time GPU/CPU MediaPipe inference runs inside the browser with start/stop/switch camera controls and JSON session summary export.
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'progress' && (
-                <div className="space-y-3">
-                  <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                        <TrendingUp className="h-4 w-4 text-[#10B981]" />
-                        Illustrative Progress Indicators
-                      </span>
-                      <span className="text-[10px] text-[#10B981] font-semibold">Multi-Trial Tracking</span>
-                    </div>
-                    <div className="space-y-2">
-                      <div>
-                        <div className="flex justify-between text-[11px] text-[#94A3B8] mb-1">
-                          <span>30m Sprint Protocol</span>
-                          <span className="text-white">Trial Best Tracked</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-[#020617] overflow-hidden">
-                          <div className="h-full w-3/4 rounded-full bg-[#3B82F6]" />
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex justify-between text-[11px] text-[#94A3B8] mb-1">
-                          <span>Standing Broad Jump</span>
-                          <span className="text-white">Trial Best Tracked</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-[#020617] overflow-hidden">
-                          <div className="h-full w-4/5 rounded-full bg-[#10B981]" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'vault' && (
-                <div className="space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-3 flex items-start gap-2.5">
-                      <FileText className="h-4 w-4 text-[#3B82F6] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-xs font-semibold text-white">Assessment Reports</p>
-                        <p className="text-[11px] text-[#94A3B8]">Exportable Athletic Passport &amp; session logs</p>
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-[#1E293B] border border-[#334155] p-3 flex items-start gap-2.5">
-                      <FolderLock className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-xs font-semibold text-white">Certificates &amp; Records</p>
-                        <p className="text-[11px] text-[#94A3B8]">Organized athlete participation documents</p>
-                      </div>
-                    </div>
-                  </div>
+                )
+              ) : (
+                <div className="overflow-hidden rounded-lg border border-[#334155]/80 bg-[#0F172A]">
+                  <img
+                    src={currentExp.screenshotSrc}
+                    alt={currentExp.screenshotAlt}
+                    width={1280}
+                    height={800}
+                    className="w-full h-auto object-cover object-top"
+                  />
                 </div>
               )}
             </div>

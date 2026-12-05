@@ -7,7 +7,7 @@
  * timing breakdown, joint angle ranges, tracking coverage, and local JSON export.
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SquatSessionMetrics } from '../types/squat.types';
 import {
   X,
@@ -36,6 +36,17 @@ export const SquatSessionSummaryModal: React.FC<SquatSessionSummaryModalProps> =
   onClose,
   onResetSession,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const {
@@ -109,7 +120,12 @@ export const SquatSessionSummaryModal: React.FC<SquatSessionSummaryModalProps> =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/50 backdrop-blur-xs animate-in fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/50 backdrop-blur-xs animate-in fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Squat Session Summary & Analytics"
+    >
       <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-navy-200 shadow-2xl overflow-hidden">
         {/* Modal Header */}
         <div className="flex items-center justify-between p-5 border-b border-navy-100 bg-navy-50/50">

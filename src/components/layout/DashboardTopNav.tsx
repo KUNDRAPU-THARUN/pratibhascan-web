@@ -4,10 +4,11 @@ import { Wordmark } from '@/components/brand/Wordmark';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { FeedbackModal } from '@/components/feedback/FeedbackModal';
 import { UserRole } from '@/types';
 import { ROLES_CONFIG } from '@/lib/constants';
 import { useAuth } from '@/features/auth/AuthContext';
-import { Bell, Menu, LogOut, Shield } from 'lucide-react';
+import { Bell, Menu, LogOut, Shield, MessageSquare } from 'lucide-react';
 
 interface DashboardTopNavProps {
   activeRole: UserRole;
@@ -24,6 +25,7 @@ export function DashboardTopNav({
 }: DashboardTopNavProps) {
   const { user, profile, signOut } = useAuth();
   const [notifyModalOpen, setNotifyModalOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const currentConfig = ROLES_CONFIG[activeRole];
 
   return (
@@ -106,6 +108,17 @@ export function DashboardTopNav({
             {currentConfig.badgeText}
           </Badge>
 
+          {/* Feedback Button */}
+          <button
+            type="button"
+            onClick={() => setFeedbackOpen(true)}
+            className="rounded-lg p-2 text-navy-500 hover:bg-navy-100 hover:text-navy-800 transition-colors cursor-pointer"
+            aria-label="Send feedback"
+            title="Send feedback"
+          >
+            <MessageSquare className="h-4 w-4" />
+          </button>
+
           {/* Notifications Button */}
           <button
             type="button"
@@ -158,9 +171,13 @@ export function DashboardTopNav({
       >
         <div className="space-y-3 py-2 text-navy-700">
           <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3 text-xs">
-            <p className="font-semibold text-teal-900">Supabase Session Active</p>
+            <p className="font-semibold text-teal-900">
+              {isPreview ? 'Demonstration Preview Mode' : 'Supabase Session Active'}
+            </p>
             <p className="text-teal-800 mt-0.5">
-              Role-based Row Level Security (RLS) policies and authentication active on PratibhaScan.
+              {isPreview
+                ? 'You are exploring sample preview data without an authenticated session.'
+                : 'Role-based Row Level Security (RLS) policies and authentication active on PratibhaScan.'}
             </p>
           </div>
           <div className="rounded-lg border border-navy-200 bg-navy-50 p-3 text-xs">
@@ -171,6 +188,12 @@ export function DashboardTopNav({
           </div>
         </div>
       </Modal>
+
+      <FeedbackModal
+        isOpen={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        roleContext={activeRole}
+      />
     </>
   );
 }

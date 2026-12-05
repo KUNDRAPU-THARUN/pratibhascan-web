@@ -65,16 +65,26 @@ test.describe('PratibhaScan Official Landing Page Redesign', () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test('2. Interactive Product Showcase tabs switch cleanly', async ({ page }) => {
+  test('2. Interactive Product Showcase tabs, Athlete sub-views, and expandable details work cleanly', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    const arenaTab = page.getByRole('tab', { name: 'Sports Arena: Badminton' });
-    await arenaTab.click();
-    await expect(page.getByText('Sport-Specific Arenas & Skill Modules')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Explore the PratibhaScan Experience' })
+    ).toBeVisible();
 
-    const vaultTab = page.getByRole('tab', { name: 'The Vault' });
-    await vaultTab.click();
-    await expect(page.getByText('Organized Athlete Documents & Reports')).toBeVisible();
+    // Athlete sub-views (Sports Arena & The Vault)
+    await page.getByRole('button', { name: 'Sports Arena' }).click();
+    await expect(page.getByText('Sports Arena: Badminton & Skill Modules')).toBeVisible();
+
+    await page.getByRole('button', { name: 'The Vault' }).click();
+    await expect(page.getByText('Your Athletic Records in One Place').first()).toBeVisible();
+
+    // Academy & Institution experience tabs
+    await page.getByRole('tab', { name: 'Academy Experience' }).click();
+    await expect(page.getByText('Cohort Roster Management & Affiliation Review')).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Institution Experience' }).click();
+    await expect(page.getByText('Student-Athlete Enrollment & Sport Discipline Tracking')).toBeVisible();
   });
 
   test('3. Navigation CTAs route to /register and /login', async ({ page }) => {
@@ -94,5 +104,33 @@ test.describe('PratibhaScan Official Landing Page Redesign', () => {
       await page.getByRole('link', { name: 'Login' }).first().click();
     }
     await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('4. Three-role sections, AI/Analytics headings, and role entry points route with ?role=', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    // Phase 3 required section headings
+    await expect(page.getByRole('heading', { name: 'AI That Helps You Understand Movement' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Train. Assess. Improve.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'See Your Progress Over Time' })).toBeVisible();
+
+    // Three-role sections are visible
+    await expect(page.locator('#role-athlete')).toBeVisible();
+    await expect(page.locator('#role-academy')).toBeVisible();
+    await expect(page.locator('#role-institution')).toBeVisible();
+
+    // Role entry points navigate to /register?role=...
+    await page.getByRole('link', { name: /I'm an Athlete/i }).first().click();
+    await expect(page).toHaveURL(/\/register\?role=athlete$/);
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: /I'm an Academy/i }).first().click();
+    await expect(page).toHaveURL(/\/register\?role=academy$/);
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: /I'm an Institution/i }).first().click();
+    await expect(page).toHaveURL(/\/register\?role=institution$/);
   });
 });
