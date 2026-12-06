@@ -4,10 +4,15 @@ import { PratibhaScanLogo } from '@/components/brand/PratibhaScanLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/features/auth/AuthContext';
-import { Menu, X, ArrowRight, LogOut } from 'lucide-react';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@/lib/i18n';
+import { Menu, X, ArrowRight, LogOut, Globe2 } from 'lucide-react';
 
 export function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [locale, setLocale] = useState<SupportedLocale>(() => {
+    if (typeof localStorage === 'undefined') return 'en';
+    return (localStorage.getItem('ps_locale') as SupportedLocale) || 'en';
+  });
   const location = useLocation();
   const { user, role, signOut } = useAuth();
 
@@ -22,6 +27,8 @@ export function PublicHeader() {
     { label: 'AI Technology', href: '/#ai-technology' },
     { label: 'Sports', href: '/#sports' },
     { label: 'How It Works', href: '/#how-it-works' },
+    { label: 'Discover', href: '/discover' },
+    { label: 'Verify', href: '/verify' },
     { label: 'About', href: '/#about' },
   ];
 
@@ -47,6 +54,31 @@ export function PublicHeader() {
 
           {/* Desktop Actions */}
           <div className="hidden sm:flex items-center gap-3">
+            <label className="sr-only" htmlFor="global-locale-select">
+              Select language
+            </label>
+            <div className="inline-flex items-center gap-1 rounded-lg border border-[#334155] bg-[#1E293B] px-2 py-1 text-xs text-[#94A3B8]">
+              <Globe2 className="h-3.5 w-3.5 text-[#3B82F6]" />
+              <select
+                id="global-locale-select"
+                aria-label="Select language"
+                value={locale}
+                onChange={(e) => {
+                  const next = e.target.value as SupportedLocale;
+                  setLocale(next);
+                  if (typeof localStorage !== 'undefined') {
+                    localStorage.setItem('ps_locale', next);
+                  }
+                }}
+                className="bg-transparent text-xs text-white focus:outline-none cursor-pointer"
+              >
+                {SUPPORTED_LOCALES.map((loc) => (
+                  <option key={loc.code} value={loc.code} className="bg-[#020617] text-white">
+                    {loc.nativeLabel}
+                  </option>
+                ))}
+              </select>
+            </div>
             {user ? (
               <div className="flex items-center gap-3">
                 <Badge

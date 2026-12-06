@@ -25,6 +25,8 @@ export type TranslationKey =
   | 'nav.home'
   | 'nav.platform'
   | 'nav.roles'
+  | 'nav.discover'
+  | 'nav.verify'
   | 'nav.login'
   | 'nav.getStarted'
   | 'auth.welcome'
@@ -36,6 +38,8 @@ const EN_MESSAGES: Record<TranslationKey, string> = {
   'nav.home': 'Home',
   'nav.platform': 'Platform',
   'nav.roles': 'Roles',
+  'nav.discover': 'Discover',
+  'nav.verify': 'Verify',
   'nav.login': 'Login',
   'nav.getStarted': 'Get Started Free',
   'auth.welcome': 'Welcome to PratibhaScan',
@@ -43,8 +47,16 @@ const EN_MESSAGES: Record<TranslationKey, string> = {
   'onboarding.stepProfile': 'Complete Profile',
 };
 
+const HI_MESSAGES: Partial<Record<TranslationKey, string>> = {
+  'nav.home': 'होम',
+  'nav.discover': 'खोजें',
+  'nav.verify': 'सत्यापित करें',
+  'nav.login': 'लॉगिन',
+};
+
 const DICTIONARIES: Partial<Record<SupportedLocale, Partial<Record<TranslationKey, string>>>> = {
   en: EN_MESSAGES,
+  hi: HI_MESSAGES,
 };
 
 /**

@@ -731,6 +731,56 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* SECTION 9A — PLATFORM TRUST & ARCHITECTURE PILLARS */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B] p-5 space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#3B82F6]">
+              On-Device AI
+            </p>
+            <p className="text-sm font-bold text-white">33-Point MediaPipe Engine</p>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              Runs locally in your browser with zero raw video upload and automatic CPU fallback for low-end devices.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B] p-5 space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#10B981]">
+              Tamper-Evident Trust
+            </p>
+            <p className="text-sm font-bold text-white">Two-Person + SHA-256</p>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              Blocks self-evaluation, detects duplicate assessment videos via SHA-256, and signs digital certificates.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B] p-5 space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#FBBF24]">
+              Three-Role Ecosystem
+            </p>
+            <p className="text-sm font-bold text-white">Athlete, Academy &amp; Institution</p>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              Strict organisation isolation with portable athlete history that stays intact across transfers.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#334155] bg-[#1E293B] p-5 space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#3B82F6]">
+              Open Verification
+            </p>
+            <p className="text-sm font-bold text-white">Discover &amp; Verify</p>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              Explore supported sports on{' '}
+              <Link to="/discover" className="text-white underline hover:text-[#3B82F6]">
+                Discover
+              </Link>{' '}
+              or validate records on{' '}
+              <Link to="/verify" className="text-white underline hover:text-[#10B981]">
+                Verify
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 9B — AI TRANSPARENCY, FAQ & SUPPORT */}
       <section id="faq" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-[#334155] bg-[#111827] p-7 sm:p-9 space-y-6">

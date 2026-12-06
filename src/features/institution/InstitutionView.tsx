@@ -304,6 +304,29 @@ export function InstitutionView({ isPreview = false }: InstitutionViewProps) {
           </CardContent>
         </Card>
 
+        {/* Preview Parity: Group Analytics, Talent Intelligence & Events */}
+        <AnalyticsDashboardSection
+          role="institution"
+          organisationId="preview-institution-01"
+          organisationName="State Sports Board & Institution Portal (Sample)"
+          members={DISTRICT_DATA.map((d, idx) => ({
+            athleteId: `preview-stu-${idx + 1}`,
+            fullName: `${d.district} Cohort Representative`,
+            primarySport: d.leadingSport,
+            age: 18,
+            isMinor: false,
+            status: 'active',
+            latestSprint30m: null,
+            latestVertJump: null,
+            assessmentCount: d.athletesAssessed,
+          }))}
+        />
+        <CompetitionsHubCard
+          role="institution"
+          actorId="preview-institution-01"
+          actorName="State Sports Board & Institution Portal (Sample)"
+        />
+
         {/* Modal */}
         <Modal
           isOpen={previewModalOpen}

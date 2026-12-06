@@ -12,6 +12,12 @@ const DashboardShell = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
+const DiscoverPage = lazy(() =>
+  import('@/pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage }))
+);
+const CertificateVerifyPage = lazy(() =>
+  import('@/features/vault/CertificateVerifyPage').then((m) => ({ default: m.CertificateVerifyPage }))
+);
 const AthleteView = lazy(() =>
   import('@/features/athlete/AthleteView').then((m) => ({ default: m.AthleteView }))
 );
@@ -78,6 +84,8 @@ export function AppRoutes() {
         {/* Public Marketing Website */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/discover" element={<DiscoverPage />} />
+          <Route path="/verify" element={<CertificateVerifyPage />} />
         </Route>
 
         {/* Authentication Pages */}

@@ -406,6 +406,29 @@ export function AcademyView({ isPreview = false }: AcademyViewProps) {
           </CardContent>
         </Card>
 
+        {/* Preview Parity: Group Analytics, Talent Intelligence & Events */}
+        <AnalyticsDashboardSection
+          role="academy"
+          organisationId="preview-academy-01"
+          organisationName="Apex Sports High Performance Center (Sample)"
+          members={MOCK_ROSTER.map((ath) => ({
+            athleteId: ath.id,
+            fullName: ath.name,
+            primarySport: ath.sport,
+            age: ath.age,
+            isMinor: ath.age < 18,
+            status: ath.status === 'active' ? 'active' : 'pending',
+            latestSprint30m: ath.sprintScore,
+            latestVertJump: ath.jumpScore,
+            assessmentCount: 2,
+          }))}
+        />
+        <CompetitionsHubCard
+          role="academy"
+          actorId="preview-academy-01"
+          actorName="Apex Sports High Performance Center (Sample)"
+        />
+
         {/* Modal */}
         <Modal
           isOpen={previewModalOpen}

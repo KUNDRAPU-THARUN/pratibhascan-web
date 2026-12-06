@@ -6,6 +6,7 @@ import { Modal } from '@/components/ui/modal';
 import { useAuth } from '@/features/auth/AuthContext';
 import { STANDARD_PROTOCOLS } from '@/lib/constants';
 import {
+  FALLBACK_DEMO_ATHLETE_DATA,
   fetchAthleteDashboardData,
   respondToAthleteAffiliation,
   type AthleteDashboardData,
@@ -20,6 +21,7 @@ import {
 import { AthleteDevelopmentWorkspace } from './AthleteDevelopmentWorkspace';
 import { CompetitionsHubCard } from '@/features/competitions/CompetitionsHubCard';
 import { AnalyticsDashboardSection } from '@/features/analytics/AnalyticsDashboardSection';
+import { AthleteVaultCard } from '@/features/vault/AthleteVaultCard';
 import {
   Activity,
   Zap,
@@ -319,6 +321,19 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
             </div>
           </CardContent>
         </Card>
+
+        {/* Preview Parity: Development, Competitions & Analytics */}
+        <AthleteDevelopmentWorkspace athlete={FALLBACK_DEMO_ATHLETE_DATA} />
+        <CompetitionsHubCard
+          role="athlete"
+          actorId={FALLBACK_DEMO_ATHLETE_DATA.id}
+          actorName={FALLBACK_DEMO_ATHLETE_DATA.fullName}
+          sportFocus={FALLBACK_DEMO_ATHLETE_DATA.primarySport}
+          isMinor={FALLBACK_DEMO_ATHLETE_DATA.isMinor}
+          verifiedAssessmentCount={FALLBACK_DEMO_ATHLETE_DATA.assessmentSessions.length}
+        />
+        <AnalyticsDashboardSection role="athlete" athlete={FALLBACK_DEMO_ATHLETE_DATA} />
+        <AthleteVaultCard athlete={FALLBACK_DEMO_ATHLETE_DATA} isPreview={true} />
       </div>
     );
   }
@@ -878,6 +893,9 @@ export function AthleteView({ isPreview = false }: AthleteViewProps) {
 
       {/* Performance Analytics & Trends */}
       <AnalyticsDashboardSection role="athlete" athlete={data} />
+
+      {/* The Vault & Verified Digital Certificates */}
+      <AthleteVaultCard athlete={data} />
 
       {/* Data Provenance & Discovery Visibility */}
       <section id="provenance" className="pt-2">
