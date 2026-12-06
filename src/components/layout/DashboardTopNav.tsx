@@ -32,7 +32,7 @@ export function DashboardTopNav({
     <>
       <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-navy-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-6">
         {/* Left Side: Hamburger & Brand */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onToggleSidebar}
@@ -41,14 +41,12 @@ export function DashboardTopNav({
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link to="/">
-            <Wordmark size="sm" showCompany={false} />
-          </Link>
+          <Wordmark size="sm" showCompany={false} />
         </div>
 
-        {/* Center: Preview-only Role Selector (HIDDEN for authenticated users) */}
+        {/* Center: Preview-only Role Selector (hidden below xl to prevent tablet/laptop crowding; also in Sidebar) */}
         {isPreview ? (
-          <div className="hidden md:flex items-center gap-1.5 p-1 rounded-xl bg-amber-50 border border-amber-200">
+          <div className="hidden xl:flex items-center gap-1.5 p-1 rounded-xl bg-amber-50 border border-amber-200 shrink-0">
             <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 px-2 select-none">
               Demonstration Switcher:
             </span>
@@ -94,7 +92,7 @@ export function DashboardTopNav({
         )}
 
         {/* Right Side: Role Badge, Notifications & Profile */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Badge
             variant={
               activeRole === 'athlete'
@@ -151,9 +149,9 @@ export function DashboardTopNav({
               </Button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 pl-2 border-l border-navy-200">
-              <Link to="/login">
-                <Button variant="primary" size="sm">
+            <div className="flex items-center gap-2 pl-2 border-l border-navy-200 shrink-0">
+              <Link to="/login" className="shrink-0">
+                <Button variant="primary" size="sm" className="whitespace-nowrap">
                   Sign In
                 </Button>
               </Link>

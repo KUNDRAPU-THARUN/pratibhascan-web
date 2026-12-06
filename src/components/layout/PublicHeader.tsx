@@ -37,15 +37,17 @@ export function PublicHeader() {
       <header className="sticky top-0 z-40 w-full border-b border-[#334155]/80 bg-[#020617]/95 backdrop-blur-md transition-colors">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Official PratibhaScan Logo */}
-          <PratibhaScanLogo size="md" tone="dark" showTagline={true} />
+          <div className="shrink-0">
+            <PratibhaScanLogo size="md" tone="dark" showTagline={true} />
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-4" aria-label="Main navigation">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-[#94A3B8] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded px-1 py-0.5"
+                className="whitespace-nowrap text-xs font-medium text-[#94A3B8] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded px-1 py-0.5"
               >
                 {link.label}
               </a>
@@ -53,7 +55,7 @@ export function PublicHeader() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             <label className="sr-only" htmlFor="global-locale-select">
               Select language
             </label>
@@ -110,20 +112,20 @@ export function PublicHeader() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5">
-                <Link to="/login">
+                <Link to="/login" className="shrink-0">
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-[#94A3B8] hover:text-white hover:bg-[#1E293B]"
+                    className="whitespace-nowrap text-[#94A3B8] hover:text-white hover:bg-[#1E293B]"
                   >
                     Login
                   </Button>
                 </Link>
-                <Link to="/register">
+                <Link to="/register" className="shrink-0">
                   <Button
                     variant="primary"
                     size="sm"
-                    className="bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-sm"
+                    className="whitespace-nowrap bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold shadow-sm"
                   >
                     Get Started Free
                     <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -134,7 +136,7 @@ export function PublicHeader() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden shrink-0">
             {!user && (
               <Link to="/register" className="sm:hidden">
                 <Button

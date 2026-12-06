@@ -64,7 +64,7 @@ export function DashboardSidebar({
       {/* Sidebar Content */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-68 flex-col border-r border-navy-200/80 bg-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-navy-200/80 bg-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
